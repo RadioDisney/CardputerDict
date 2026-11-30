@@ -1,0 +1,23 @@
+{
+  "version": "0.7.2",
+  "devices": [
+    "Cardputer",
+    "Cardputer ADV"
+  ],
+  "name": "CardputerDict 百科词典",
+  "firmware_sha256": "e312478d94ae7e09a3e821bd183a77bf5926ceaea1bfd2e7e4d270ed18661eeb",
+  "firmware_bytes": 3629248,
+  "offset": "0x0",
+  "nvs_blank": true,
+  "cover": "CardputerDict-UI-workflow.gif",
+  "cover_sha256": "ed64fdec6b78fdef2cb191a93c8207931be3f4aba0819d5fed6a4df089d810cb",
+  "status": "pending-review",
+  "visibility": "public",
+  "uploaded": true,
+  "public_metadata_status": "pending-review",
+  "public_adv_name_before_approval": "CardputerDict 中英离线词典 ADV",
+  "versions": {
+    "Cardputer": "https://burner.m5stack.com/developer/firmware/2120468585455984642/versions",
+    "Cardputer ADV": "https://burner.m5stack.com/developer/firmware/2122146817619476482/versions"
+  }
+}

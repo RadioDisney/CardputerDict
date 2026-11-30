@@ -1,0 +1,37 @@
+{
+  "version": "0.7.3",
+  "chip": "ESP32-S3",
+  "flash_size": "8MB",
+  "rom_boot_mode": "DIO",
+  "flash_frequency": "80MHz",
+  "component_bytes_unchanged": true,
+  "nvs_blank_in_merged": true,
+  "firmware": {
+    "CardputerDict-0.7.3-app.bin": {
+      "bytes": 3563712,
+      "sha256": "72850c64643542258c791639344b6a8c3b7498109aa0060ad2bc08b811daf494",
+      "address": "0x10000"
+    },
+    "CardputerDict-0.7.3-merged.bin": {
+      "bytes": 3629248,
+      "sha256": "b8caa46f455e62e9ccc312042baf3a649d5c3a249794a957565801f960d720ac",
+      "address": "0x0"
+    }
+  },
+  "devices": [
+    "Cardputer",
+    "Cardputer ADV"
+  ],
+  "status": "pending-review",
+  "visibility": "public",
+  "bad_version_0_7_2": "private_on_both_devices",
+  "tested_device": "Cardputer",
+  "full_image_flash_passed": true,
+  "software_restarts_passed": 3,
+  "python_tests": 27,
+  "browser_webserial_retest": false,
+  "versions": {
+    "Cardputer": "https://burner.m5stack.com/developer/firmware/2120468585455984642/versions",
+    "Cardputer ADV": "https://burner.m5stack.com/developer/firmware/2122146817619476482/versions"
+  }
+}
