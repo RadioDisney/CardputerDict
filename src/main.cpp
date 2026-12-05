@@ -8,6 +8,7 @@
 #include "ime_core.h"
 #include "ui_text.h"
 #include "pronunciation.h"
+#include "audio_paths.h"
 #include "key_repeat.h"
 #include "keyboard_input.h"
 #include "navigation_keys.h"
@@ -1065,7 +1066,11 @@ void receiveFile(const std::string& request) {
         base.substr(dot) != ".txt" && base.substr(dot) != ".json"))) {
         Serial.println("ERR only dictionary data and license files allowed"); return;
     }
-    const std::string directory = wikiUpload ? "/wikipedia" : audioUpload ? "/audio/en" : "/dictionaries";
+    const std::string directory = wikiUpload ? "/wikipedia" : audioUpload ?
+        pronunciation::userAudioDirectory(base, [](const std::string& path) {
+            File folder = SD.open(path.c_str(), FILE_READ);
+            return folder && folder.isDirectory();
+        }) : "/dictionaries";
     if (wikiUpload) wikiStorage.close();
     const std::string target = directory + "/" + base;
     const std::string partial = directory + "/." + base + ".part";
