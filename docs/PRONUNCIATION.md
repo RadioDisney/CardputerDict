@@ -9,8 +9,31 @@
 - Fn+P：朗读当前选中的英文词条；再按一次停止。
 - Fn+W：设备端输入 2.4 GHz SSID/密码，Tab 切字段，Enter 下一步/保存；反引号取消。
 - Fn+= / Fn+-：音量调节，保存到本机配置。
-- 朗读顺序：SD 用户音频 audio/en → SD 联网缓存 audio/cache/en → 已配置 WiFi 的 HTTPS 获取并缓存。
+- 朗读顺序：SD 用户音频 → SD 联网缓存 audio/cache/en → 已配置 WiFi 的 HTTPS 获取并缓存。
+- 用户音频按首字母存放，如 `audio/en/a/apple.mp3`、`audio/en/y/yesterday.mp3`。对应首字母目录不存在时查找旧的 `audio/en/<word>.mp3|wav`；目录存在时只查该目录，然后查缓存，不再扫描平铺文件。非字母开头的词条保留平铺路径。
+- `tools/prepare_audio_pack.py` 默认生成首字母目录，`--flat` 可生成旧固件使用的平铺包。USB `putaudio` 保持原协议，按设备上已有首字母目录选择保存位置；没有该目录时继续平铺保存。
 - 不开机自动联网，获取成功或失败后关闭 WiFi。已缓存文件可断网播放。
+
+## 旧音频包迁移
+
+`tools/prepare_audio_pack.py` 的输入是按原始词头命名的录音，如 `Don't.mp3`；它生成 `audio/en/d/don%27t.mp3`。已有百分号编码的音频应使用迁移工具，不能再次标准化。
+
+```sh
+python3 tools/migrate_audio_pack.py /path/to/SD-or-pack-root
+python3 tools/migrate_audio_pack.py /path/to/SD-or-pack-root --apply
+```
+
+第一条只预览。第二条检查文件及目录冲突、移动音频并回读校验 SHA-256，同时更新可选的 `audio-pack.json`。原 `audio/en` 会重命名为 `audio/en.before-letter-directories`，再建立新的 `en` 父目录；工具不复制音频，保留文件名及字节内容。正常异常会尝试恢复移动前状态，已有同名备份或临时清单时拒绝执行。迁移后确认播放正常，再自行清理留下的旧目录结构。
+
+重建父目录很关键：FAT32 删除文件只标记目录项，旧 `en` 即使看起来只剩字母目录，也可能仍有大量已删除项。手动迁移时应重命名旧 `en`、新建 `en`、再移动字母目录。目录大小写在 FAT32 上兼容，工具使用小写字母。
+
+已经手动移动到字母目录的音频包，可用 `python3 tools/migrate_audio_pack.py /path/to/pack-root --manifest-only --apply` 修复清单，不再移动音频。联网缓存仍位于 `audio/cache/en`，不参与迁移。
+
+用户实机反馈：9000 多个单词音频平铺时，`yield` 从触发朗读到开始播放约需 2–3 秒；按首字母分目录并重建 `en` 父目录后，基本无可感知等待。该结果为手动体验对比，未进行精确计时或统计基准。
+
+本次分目录改动主机验证（2026-12-05）：音频整理与迁移的 16 项 Python 测试通过；Windows 主机的 C++ 路径兼容测试、原音频核心测试通过（未运行 ASan/UBSan）；PlatformIO Cardputer 固件构建通过。已有 9,183 个音频文件的清单修复经字节数和 SHA-256 校验通过。
+
+全量 Python 测试运行 37 项：33 项通过、2 项因缺少百科转换依赖跳过，另有 1 项失败和 1 项错误。在未修改的原始 HEAD 上也复现：下载解包的 `folder\escape` 拒绝测试失败，以及百科失败构建测试在 Windows 清理仍打开的 SQLite 文件时出现 WinError 32。这两项不由音频分目录改动引入。
 
 ## 实现与内存
 

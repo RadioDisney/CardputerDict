@@ -2,7 +2,8 @@
 """Install a user-supplied MP3/WAV to Cardputer's SD audio/en directory.
 
 Example: python3 tools/install_audio.py /dev/cu.usbmodemXXXX apple /path/to/apple.mp3
-The file is verified on SD. Existing different files are never overwritten.
+The firmware uses audio/en/<initial>/ when that directory exists, otherwise
+legacy audio/en/. The file is verified on SD. Existing differing files are preserved.
 """
 import argparse
 import json
