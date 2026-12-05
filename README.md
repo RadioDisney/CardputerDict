@@ -98,7 +98,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 缺少音频且配置WiFi时通过验证HTTPS向 `dict.youdao.com` 发送所选英文词并获取发音，完成后关闭WiFi。第三方接口可用性可能变化。本仓库与Release不附第三方录音包；百科不提供中文整篇朗读。
 
-音频整理和迁移见 [英语朗读说明](docs/PRONUNCIATION.md#音频导入与发布范围)。迁移旧音频需新建 `en` 目录，不能只删除旧目录中的文件。
+音频整理和迁移见 [英语朗读说明](docs/PRONUNCIATION.md#音频导入)。迁移旧音频需新建 `en` 目录，不能只删除旧目录中的文件。
 
 ## 数据范围与限制
 

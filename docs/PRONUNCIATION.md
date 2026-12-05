@@ -42,21 +42,36 @@ MP3 原生测试比较内存解码和 16 KB 回调流解码，帧数和峰值一
 
 最终静态 RAM：66,028 字节；Flash：2,071,625 字节。编译、USB 写入及 Flash 摘要校验通过。日志见 docs/validation-v040/。
 
-## 音频导入与发布范围
+## 音频导入
 
-`tools/prepare_audio_pack.py` 标准化原始录音并按首字母分目录；旧固件加 `--flat`。已编码的文件（如 `don%27t.mp3`）用迁移工具，不要再次标准化。
+### 首次导入
+
+把按单词命名的 MP3/WAV 放在 `recordings` 目录，运行：
 
 ```sh
 python3 tools/prepare_audio_pack.py recordings pack
+```
+
+脚本标准化文件名并按首字母分目录，如 `Apple.mp3` → `audio/en/a/apple.mp3`。将 `pack/audio` 复制到 SD 卡根目录即可。
+
+也可用 `tools/install_audio.py` 通过 USB 导入；设备有对应字母目录时存入该目录，否则平铺保存。
+
+### 旧音频迁移
+
+已有平铺音频可直接迁移，无需再次标准化。将下面的 `pack` 替换为音频包或 SD 卡根目录：
+
+```sh
 python3 tools/migrate_audio_pack.py pack          # 预览
 python3 tools/migrate_audio_pack.py pack --apply  # 执行
 ```
 
-迁移工具直接移动 MP3/WAV，校验文件并更新 `audio-pack.json`。旧 `en` 会改名为 `en.before-letter-directories`，再新建 `en`；确认播放正常后可清理旧目录。已有同名备份时需先移走备份。
+工具直接移动 MP3/WAV、校验文件并更新 `audio-pack.json`。旧 `en` 改名为 `en.before-letter-directories`，再新建 `en`；确认播放正常后可清理旧目录。已有同名备份时需先移走备份。
 
 手动迁移：旧 `en` 改名 → 新建 `en` → 移入字母目录。不要只删除旧文件，FAT32 残留目录项仍可能拖慢查找。已手动迁移的包可加 `--manifest-only --apply` 修复清单。
 
-`tools/install_audio.py` 通过 USB 导入，按设备已有字母目录保存；无对应目录时平铺保存。`tools/check_pronunciation.py` 用于实机回归。
+仍使用旧固件时，整理命令加 `--flat` 生成平铺音频包。
+
+## 发布范围
 
 当前 SD 已有 apple/hello 的本地试听文件和测试中实际获取的词语缓存。源码和公开交付包不包含这些第三方服务录音，也不包含用户 WiFi 凭据；音频许可按各来源分别处理。
 
