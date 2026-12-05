@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Prepare a user-owned MP3/WAV collection for offline pronunciation.
+"""Prepare original MP3/WAV recordings for offline pronunciation.
 
-Input files are named after English headwords, e.g. Apple.mp3, apple butter.wav.
-No network download is performed. Each file is stored using the firmware's
-normalized UTF-8-safe name under audio/en/<initial>/. Use --flat for older
-firmware. Input names must be original headwords, not already percent-encoded
-pack names; migrate prepared packs with migrate_audio_pack.py instead.
-Existing differing files are refused.
+Input: headword filenames, e.g. Apple.mp3. Output: audio/en/a/apple.mp3.
+Use --flat for older firmware. Already encoded packs use migrate_audio_pack.py.
+No downloads or overwriting of differing files.
 """
 import argparse
 import hashlib

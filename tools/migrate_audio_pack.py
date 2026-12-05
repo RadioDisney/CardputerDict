@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Move an existing audio/en pack into letter directories without copying audio.
+"""Move audio/en files into letter directories and update audio-pack.json.
 
-Names are preserved, including percent escapes. Rebuilds the en parent directory
-and updates an optional audio-pack.json. Preview by default; --apply performs the
-moves. --manifest-only repairs a manifest after audio has already been moved.
+Rebuilds en; preserves filenames and contents. Audio is moved, not copied.
+Preview by default. --apply moves files; --manifest-only repairs a moved pack.
 """
 import argparse
 import hashlib

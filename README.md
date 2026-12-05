@@ -94,15 +94,11 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 当前SD仅保留英汉、汉英和百科，拼音是输入辅助，不参与独立切换。以后添加其他StarDict可自动加入Tab列表；Fn+E、Fn+D不再切换词库。左上始终显示 `CARDPUTER DICT`。
 
-英文朗读优先播放 `audio/en/<首字母>/<word>.mp3|wav`（如 `audio/en/a/apple.mp3`）；对应首字母目录不存在时兼容旧的 `audio/en/<word>.mp3|wav`。首字母目录存在时不再扫描平铺文件；非字母开头的词条仍用平铺路径。其次读缓存；缺少音频且配置WiFi时通过验证HTTPS向 `dict.youdao.com` 发送所选英文词并获取发音，完成后关闭WiFi。第三方接口可用性可能变化。本仓库与Release不附第三方录音包；百科不提供中文整篇朗读。
+英文朗读优先播放 `audio/en/a/apple.mp3` 等首字母目录中的 MP3/WAV。对应字母目录不存在时读取旧平铺路径；目录存在但缺少音频时直接查缓存。非字母开头的词条仍用平铺路径。
 
-个人录音先用 `python3 tools/prepare_audio_pack.py 原始录音目录 新音频包根目录` 标准化并分目录；旧固件加 `--flat`。输入应是原始词头文件名，例如 `Don't.mp3`，不要将已编码的 `don%27t.mp3` 再次标准化。FAT32 上目录名大小写均可，工具统一生成小写字母目录。
+缺少音频且配置WiFi时通过验证HTTPS向 `dict.youdao.com` 发送所选英文词并获取发音，完成后关闭WiFi。第三方接口可用性可能变化。本仓库与Release不附第三方录音包；百科不提供中文整篇朗读。
 
-迁移已有音频包或 SD 卡时，先运行 `python3 tools/migrate_audio_pack.py 音频包或SD根目录` 预览，再加 `--apply` 执行。工具直接移动 MP3/WAV，保留文件名和内容，检查冲突并更新可选的 `audio-pack.json`。它将原 `audio/en` 重命名为 `audio/en.before-letter-directories`，新建 `en` 后迁入文件；迁移完成后旧目录中只保留原目录结构，确认播放正常后可自行清理。已有同名备份时会拒绝执行。
-
-**迁移时应重建 `en` 父目录。**仅在旧 `en` 中删除平铺音频再加入字母目录，可能残留大量 FAT32 已删除目录项，仍拖慢查找。手动迁移可采用“重命名旧 `en` → 新建 `en` → 移动字母目录”；已手动移动的音频包可用 `python3 tools/migrate_audio_pack.py 音频包根目录 --manifest-only --apply` 修复清单。
-
-用户实机反馈：9000 多个单词音频平铺时，`yield` 从触发朗读到开始播放约需 2–3 秒；按首字母分目录并重建 `en` 父目录后，基本无可感知等待。这是手动体验对比，未做精确计时或统计基准。
+音频整理和迁移见 [英语朗读说明](docs/PRONUNCIATION.md#音频导入与发布范围)。迁移旧音频需新建 `en` 目录，不能只删除旧目录中的文件。
 
 ## 数据范围与限制
 
