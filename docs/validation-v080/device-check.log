@@ -1,0 +1,74 @@
+status
+favorites list
+press favorites
+press favorites
+lookup apple
+press favorite
+favorites list
+lookup hello
+press favorite
+favorites list
+lookup 苹果
+press favorite
+favorites list
+wiki 苹果
+press favorite
+favorites list
+lookup world
+press favorite
+favorites list
+lookup light
+press favorite
+favorites list
+favorites list
+press favorites
+press down
+press down
+press enter
+favorites list
+press favorite
+press favorite
+favorites list
+favorites list
+press ctrl-f
+press ctrl-right
+input state
+press favorite
+press favorite
+press ctrl-f
+press favorites
+press favorite
+favorites list
+press enter
+press favorites
+press down
+press down
+press enter
+status
+status
+favorites list
+favorites list
+press favorites
+keytest-hold-direction down 1200
+status
+press favorites
+press favorites
+status
+press favorite
+press favorite
+press favorite
+press favorite
+press favorite
+favorites list
+status
+status
+favorites list
+lookup apple
+press tab
+input state
+lookup apple
+press fn-h
+press `
+lookup apple
+status
+Favorites passed: newest-first across sources, list open/remove, re-add moves first, selection retained, source-specific query, persisted ordering, held arrows, restart/cleanup, settings preserved.

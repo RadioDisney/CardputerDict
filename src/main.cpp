@@ -3,6 +3,7 @@
 #include <SPI.h>
 #include <Preferences.h>
 #include "backlight.h"
+#include "favorites_sd.h"
 #include "dict_core.h"
 #include "demo_data.h"
 #include "pinyin_data.h"
@@ -100,9 +101,16 @@ bool brightnessSaved=true;
 bool audioIndexesSuspended = false;
 std::string audioRestorePath, wifiSsid, wifiPassword, wifiError;
 int wifiField = 0;
-enum class Page { Search, Definition, Help, Wifi };
+enum class Page { Search, Definition, Help, Wifi, Favorites };
 Page page = Page::Search;
 Page wifiReturnPage = Page::Search;
+favorites::SdStore favoriteStore;
+Page favoritesReturnPage=Page::Search;
+int favoriteSelected=0;
+bool favoriteReaderActive=false;
+std::string favoriteReaderSource,favoriteReaderWord;
+std::string favoriteNotice;
+uint32_t favoriteNoticeUntil=0;
 
 M5GFX& screen() { return M5Cardputer.Display; }
 void loadBrightness() {
@@ -143,6 +151,7 @@ void switchDirection(bool chinese);
 void enterWiki();
 void nextDictionary(int step=1);
 std::string sourceId() {return wikiMode ? dictionaries::kWiki : dictionaryMode;}
+std::string favoriteSource() {return wikiMode?"@wiki":usingSd?sourceId():"@demo";}
 
 const char* sourceDirection() {
     const auto id=sourceId();
@@ -191,7 +200,7 @@ std::string fitTail(std::string text, int width) {
 void printHintAt(const std::string& text, int x, int y, int width=230) {
     static const char* const keys[] = {
         "Ctrl+方向键", "Ctrl+方向", "Ctrl+Space", "Shift+Tab", "Fn+退格",
-        "Ctrl+F", "Fn+[", "Fn+]", "Fn+P", "Fn+W", "Fn+R", "Fn+H", "Fn+=", "Fn+-",
+        "Ctrl+F", "Ctrl+D", "Fn+B", "Fn+[", "Fn+]", "Fn+P", "Fn+W", "Fn+R", "Fn+H", "Fn+=", "Fn+-",
         "Enter", "Backspace", "Tab", "方向键", "空格/数字", "空格", "数字", "左右", "上下", "Fn", "`"
     };
     const auto visible=fitEnd(text,width);
@@ -288,6 +297,7 @@ void scheduleSearch() {
 }
 
 void clearQuery() {
+    favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();
     cancelTextSelection();suppressDirectionRepeats();
     query.clear(); composition.clear(); candidates.clear();
     composer.resetLayout();
@@ -477,6 +487,8 @@ void scanSd(bool rebuild = false) {
         if (SD.exists("/dictionaries/cedict.ifo")) loadLexicon(chineseLexicon, "/dictionaries/cedict.ifo", true);
         if (SD.exists("/dictionaries/pinyin.ifo")) loadLexicon(pinyinLexicon, "/dictionaries/pinyin.ifo", true);
     }
+    favoriteStore.load(sdMounted);
+    favoriteSelected=std::max(0,std::min(favoriteSelected,int(favoriteStore.book.entries.size())-1));
     clearQuery();
     if (restoreWiki) enterWiki();
 }
@@ -509,6 +521,7 @@ void nextDictionary(int step) {
 }
 
 void toggleInput() {
+    favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();
     pinyin=!pinyin;composition.clear();candidates.clear();composer.resetLayout();page=Page::Search;
     if(pinyin && sdMounted && SD.exists("/dictionaries/pinyin.ifo"))loadLexicon(pinyinLexicon,"/dictionaries/pinyin.ifo");
     refreshMatches();
@@ -562,6 +575,7 @@ void wrapDefinition() {
 }
 
 void openSelected() {
+    favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();
     cancelTextSelection();suppressDirectionRepeats();
     if (searchPending) refreshMatches();
     if (wikiMode) {
@@ -610,6 +624,97 @@ void openSelected() {
     wrapDefinition();
     page = Page::Definition; dirty = true;
     Serial.printf("LOOKUP: %s\n", headword.c_str());
+}
+
+std::string favoriteSourceLabel(const std::string& source) {
+    if(source=="@wiki")return "百科";
+    if(source==dictionaries::kEnglish)return "英汉";
+    if(source==dictionaries::kChinese)return "汉英";
+    return source=="@demo"?"演示":"词库";
+}
+
+void favoriteMessage(const std::string& text) {
+    favoriteNotice=text;favoriteNoticeUntil=millis()+2500;dirty=true;
+    Serial.printf("FAVORITES_NOTE %s\n",text.c_str());
+}
+
+void returnToFavorites() {
+    const int found=favoriteStore.book.find(favoriteReaderSource,favoriteReaderWord);
+    if(found>=0)favoriteSelected=found;
+    favoriteSelected=std::max(0,std::min(favoriteSelected,int(favoriteStore.book.entries.size())-1));
+    favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();
+    cancelTextSelection();suppressDirectionRepeats();
+    // One held Backspace returns once, without dismissing the list again.
+    backspaceRepeat.update(millis(),keyboard::heldKeys() & keyboard::keyBit(13,0),false);
+    favoriteNotice.clear();favoriteNoticeUntil=0;page=Page::Favorites;dirty=true;
+}
+
+void toggleFavoritesPage() {
+    if(page==Page::Definition && favoriteReaderActive) {returnToFavorites();return;}
+    cancelTextSelection();suppressDirectionRepeats();favoriteNotice.clear();favoriteNoticeUntil=0;
+    if(page==Page::Favorites)page=favoritesReturnPage;
+    else {favoritesReturnPage=page==Page::Definition?Page::Definition:Page::Search;page=Page::Favorites;
+        favoriteSelected=0;
+        if(favoriteStore.recovered)favoriteMessage("已从备用文件恢复收藏");
+    }
+    dirty=true;
+}
+
+void toggleFavorite() {
+    if(!sdMounted) {favoriteMessage("收藏需要插入SD卡");return;}
+    if(!favoriteStore.ready) {favoriteMessage("收藏文件损坏，Fn+R重载");return;}
+    std::string word,source;
+    if(page==Page::Favorites) {
+        if(favoriteStore.book.entries.empty()) {favoriteMessage("收藏夹为空");return;}
+        const auto& entry=favoriteStore.book.entries[size_t(favoriteSelected)];word=entry.word;source=entry.source;
+    } else if(page==Page::Definition) {word=headword;source=favoriteSource();}
+    else if(page==Page::Search && composition.empty()) {
+        if(searchPending)refreshMatches();
+        if(selected>=0 && size_t(selected)<resultCount()) {word=resultWord(size_t(selected));source=favoriteSource();}
+    }
+    if(word.empty()) {favoriteMessage("请先选择词条再收藏");return;}
+    const size_t bytes=favoriteStore.book.bytes();
+    if(ESP.getFreeHeap()<bytes*3+favoriteStore.book.entries.size()*sizeof(favorites::Entry)+8192) {
+        favoriteMessage("内存不足，重启后重试");return;
+    }
+    auto next=favoriteStore.book;bool added=false;
+    if(!next.toggle(source,word,added)) {favoriteMessage("收藏夹已满或词条无效");return;}
+    if(!favoriteStore.save(std::move(next))) {favoriteMessage("收藏保存失败，请检查SD卡");return;}
+    favoriteSelected=std::max(0,std::min(favoriteSelected,int(favoriteStore.book.entries.size())-1));
+    favoriteMessage(added?"已收藏，最新在最上面":"已取消收藏");
+    Serial.printf("FAVORITES_CHANGE added=%d count=%u revision=%llu source=%s word=%s\n",added,unsigned(favoriteStore.book.entries.size()),
+        (unsigned long long)favoriteStore.book.revision,source.c_str(),word.c_str());
+}
+
+void openFavorite() {
+    if(favoriteStore.book.entries.empty() || favoriteSelected<0 || size_t(favoriteSelected)>=favoriteStore.book.entries.size())return;
+    const auto entry=favoriteStore.book.entries[size_t(favoriteSelected)];
+    if(!sdMounted || (entry.source!="@wiki" && entry.source!="@demo" && !SD.exists(entry.source.c_str()))) {
+        favoriteMessage("原词库未安装，收藏仍保留");return;
+    }
+    // Once the source changes, an old reading page cannot be restored safely.
+    favoritesReturnPage=Page::Search;cancelTextSelection();suppressDirectionRepeats();
+    if(entry.source=="@wiki")enterWiki();
+    else {
+        wikiMode=false;wikiStorage.close();wikiMessage.clear();
+        if(entry.source=="@demo") {
+            usingSd=false;activeLexicon=nullptr;sourceName="内置演示";dictionaryMode=dictionaries::kEnglish;pinyin=false;clearQuery();
+        } else if(entry.source==dictionaries::kEnglish || entry.source==dictionaries::kChinese) switchDirection(entry.source==dictionaries::kChinese);
+        else {
+            pinyin=false;
+            if(!loadDictionary(entry.source)) {page=Page::Favorites;favoriteMessage("词库读取失败，收藏仍保留");return;}
+            clearQuery();
+        }
+    }
+    query=entry.word;refreshMatches();
+    if(resultCount()==0 || dict::compare(resultWord(0),entry.word)!=0 || favoriteSource()!=entry.source) {
+        page=Page::Favorites;favoriteMessage("未找到原词条，收藏仍保留");return;
+    }
+    page=Page::Search;openSelected();
+    if(page!=Page::Definition) {page=Page::Favorites;favoriteMessage("词条读取失败，收藏仍保留");return;}
+    favoriteReaderActive=true;favoriteReaderSource=entry.source;favoriteReaderWord=entry.word;
+    favoriteNotice.clear();favoriteNoticeUntil=0;
+    Serial.printf("FAVORITES_OPEN source=%s word=%s\n",entry.source.c_str(),entry.word.c_str());
 }
 
 void chooseCandidate(int number) {
@@ -844,6 +949,24 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
         }
         return;
     }
+    if(!physicalState.alt && !physicalState.opt) {
+        if(physicalState.fn && !physicalState.ctrl && base=='b') {toggleFavoritesPage();return;}
+        if(physicalState.ctrl && !physicalState.fn && base=='d') {toggleFavorite();return;}
+    }
+    if(page==Page::Favorites) {
+        if(state.fn && base=='r') {scanSd();page=Page::Favorites;favoritesReturnPage=Page::Search;dirty=true;return;}
+        if(!physicalState.fn && !physicalState.ctrl && !physicalState.alt && !physicalState.opt) {
+            if(base=='`' || (x==13 && y==0)) {page=favoritesReturnPage;dirty=true;return;}
+            if(x==13 && y==2) {openFavorite();return;}
+            if(keyboard::isDirectionKey(base)) {
+                const int step=(base==';' || base==',')?-1:1;
+                const int amount=(base==',' || base=='/')?4:1;
+                favoriteSelected=std::max(0,std::min(std::max(0,int(favoriteStore.book.entries.size())-1),favoriteSelected+step*amount));
+                dirty=true;
+            }
+        }
+        return;
+    }
     if(page==Page::Definition && !physicalState.fn && !physicalState.alt && !physicalState.opt) {
         if(physicalState.ctrl && base=='f') {toggleTextSelection();return;}
         if(physicalState.ctrl && x==13 && y==2) {
@@ -891,12 +1014,14 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
         nextDictionary(state.shift?-1:1); return;
     }
     if (base == '`') {
+        if(page==Page::Definition && favoriteReaderActive) {returnToFavorites();return;}
         if (page != Page::Search) page = Page::Search;
         else if (!composition.empty()) { composition.clear(); candidates.clear(); composer.resetLayout(); }
         else clearQuery();
         dirty = true; return;
     }
     if (x == 13 && y == 0) {
+        if(page==Page::Definition && favoriteReaderActive) {returnToFavorites();return;}
         if (page != Page::Search) page = Page::Search;
         else if (!composition.empty()) { composition.pop_back(); updateCandidates(); }
         else { dict::popUtf8(query); scheduleSearch(); }
@@ -912,7 +1037,7 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
     if (uint8_t(base) >= 0x80 || base == 0 || state.ctrl || state.alt || state.opt) return;
     if (page == Page::Help) return;
     if (page == Page::Definition && base == ' ') { move(1); return; }
-    if (page != Page::Search) { page = Page::Search; query.clear(); }
+    if (page != Page::Search) { favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();page = Page::Search; query.clear(); }
     const char c = state.shift ? key.value_second : base;
     if (pinyin && !composition.empty()) {
         if (c >= '1' && c <= '9') { chooseCandidate(c - '1'); return; }
@@ -983,8 +1108,8 @@ void render() {
     canvas.setFont(&kCjk12);
     canvas.fillRect(0, 0, 240, 18, PANEL);
     printAt("CARDPUTER DICT", 5, 2, ACCENT);
-    const std::string direction = wikiMode ? "百科" : dictionaryMode==dictionaries::kChinese ? "汉英" : dictionaryMode==dictionaries::kEnglish ? "英汉" : "词库";
-    const std::string shortcut = "[Tab]";
+    const std::string direction = page==Page::Favorites?"收藏夹":wikiMode ? "百科" : dictionaryMode==dictionaries::kChinese ? "汉英" : dictionaryMode==dictionaries::kEnglish ? "英汉" : "词库";
+    const std::string shortcut = page==Page::Favorites?"[Fn+B]":"[Tab]";
     const int directionX = canvas.width() - 5 - textWidth(direction);
     printAt(shortcut, directionX - 5 - textWidth(shortcut), 2, MUTED);
     printAt(direction, directionX, 2, ACCENT);
@@ -1008,11 +1133,29 @@ void render() {
         else printAt(fitEnd(wifiError,230),5,120,FG);
     } else if (page == Page::Help) {
         canvas.setFont(&kCjk12);
-        const std::string help[] = {"Tab词库 Shift+Tab反向", "Ctrl+Space 拼音/直接输入", "Ctrl+F选词 Enter查询", "方向键选择/翻页 Fn标点", "空格/数字选词 左右翻候选", "Fn+退格清空  ` 返回", wikiMode?"Fn+R重载  ` 返回搜索":"Fn+P朗读 Fn+W设置WiFi", "Fn+[暗 Fn+]亮 亮度"+std::to_string(brightnessLevel)+"/16"};
+        const std::string help[] = {"Tab词库 Shift+Tab反向", "Ctrl+Space 拼音/直接输入", "Ctrl+F选词 Enter查询", "方向键选择/翻页 Fn标点", "Ctrl+D收藏 Fn+B收藏夹", "Fn+退格清空  ` 返回", wikiMode?"Fn+R重载  ` 返回搜索":"Fn+P朗读 Fn+W设置WiFi", "Fn+[暗 Fn+]亮 亮度"+std::to_string(brightnessLevel)+"/16"};
         for (size_t i = 0; i < sizeof(help)/sizeof(help[0]); ++i) printHintAt(help[i], 4, 22 + int(i) * 14,232);
+    } else if(page==Page::Favorites) {
+        canvas.setFont(&kCjk16);printAt("收藏夹",5,21,ACCENT);
+        canvas.setFont(&kCjk12);printAt("最新在上 "+std::to_string(favoriteStore.book.entries.size())+"条",98,25,MUTED);
+        canvas.drawFastHLine(4,40,232,SELECT);canvas.setFont(&kBodyFont);
+        const int total=int(favoriteStore.book.entries.size());
+        const int start=std::max(0,favoriteSelected-3);
+        for(int i=start;i<std::min(total,start+4);++i) {
+            const auto& item=favoriteStore.book.entries[size_t(i)];const int y=43+(i-start)*17;
+            if(i==favoriteSelected)canvas.fillRoundRect(3,y-1,234,15,2,SELECT);
+            printAt(fitEnd(item.word,182),7,y);
+            canvas.setFont(&kCjk12);printAt(favoriteSourceLabel(item.source),202,y+1,ACCENT);canvas.setFont(&kBodyFont);
+        }
+        if(!total) {
+            printAt(!sdMounted?"收藏需要插入SD卡":!favoriteStore.ready?"收藏文件读取失败":"还没有收藏词条",5,48,MUTED);
+            printHintAt("Ctrl+D收藏 Fn+B返回",5,71);
+        }
+        canvas.setFont(&kCjk12);
+        printHintAt(std::to_string(total?favoriteSelected+1:0)+"/"+std::to_string(total)+" Enter打开 Ctrl+D取消",4,121,232);
     } else if (page == Page::Definition) {
         canvas.setFont(&kCjk16);
-        printAt(fitEnd(headword, 228), 5, 21, ACCENT);
+        printAt(fitEnd((favoriteStore.book.find(favoriteSource(),headword)>=0?"* ":"")+headword, 228), 5, 21, ACCENT);
         canvas.drawFastHLine(4, 40, 232, SELECT);
         canvas.setFont(&kBodyFont);
         paintTextSelection();
@@ -1027,7 +1170,7 @@ void render() {
         canvas.setFont(&kCjk12);
         const std::string footer = textSelection.active() ? (selectionNotice.empty()?"Ctrl+方向框选 Enter查询":selectionNotice) : !selectionNotice.empty()?selectionNotice : wikiMode ? (std::string(wikiStorage.sample()?"试读 ":"")+std::to_string(wikiPager.page()+1)+"页 "+
             std::to_string(uint64_t(wikiPager.frame().next)*100/wikiPager.length())+"% Ctrl+F选词") :
-            std::to_string(definitionPage + 1) + "/" + std::to_string(definitionPageCount()) + " Ctrl+F选词 Fn+P朗读";
+            std::to_string(definitionPage + 1) + "/" + std::to_string(definitionPageCount()) + " Ctrl+F选词 Ctrl+D收藏";
         printHintAt(footer, 5, 121);
     } else {
         canvas.setFont(&kCjk16);
@@ -1071,17 +1214,20 @@ void render() {
             if (candidates.empty()) printAt("无候选，请检查拼音", 4, 102);
         }
         canvas.setFont(&kCjk12);
-        const std::string footer = wikiMode ? (std::string(wikiStorage.sample()?"百科测试 ":"百科 ")+std::to_string(wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0)+"条 "+(pinyin?"拼音":"ABC")+" Ctrl+Space") :
-            usingSd ? "SD " + std::to_string(dictionary().count()) + "词 "+(pinyin?"拼音":"ABC")+" Fn+H" : "演示 " + std::to_string(kDemoCount) + "词 "+(pinyin?"拼音":"ABC")+" Fn+H";
+        const std::string footer = wikiMode ? (std::string(wikiStorage.sample()?"测试 ":"")+std::to_string(wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0)+"条 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹") :
+            usingSd ? "SD " + std::to_string(dictionary().count()) + "词 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹" : "演示 " + std::to_string(kDemoCount) + "词 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹";
         printHintAt(footer, 4, 121,232);
     }
-    if (!selectionLookupQueued && wikiMode && !wikiMessage.empty() && page!=Page::Help && page!=Page::Wifi) {
+    if (!selectionLookupQueued && wikiMode && !wikiMessage.empty() && page!=Page::Help && page!=Page::Wifi && page!=Page::Favorites) {
         canvas.fillRect(0,118,240,17,PANEL);canvas.setFont(&kCjk12);printHintAt(wikiMessage,4,120,232);
     }
-    if (!textSelection.active() && !wikiMode && !pronunciation::busy() && page != Page::Wifi && !pronunciation::message().empty() && int32_t(audioNoticeUntil - millis()) > 0) {
+    if (!textSelection.active() && !wikiMode && !pronunciation::busy() && page != Page::Wifi && page!=Page::Favorites && !pronunciation::message().empty() && int32_t(audioNoticeUntil - millis()) > 0) {
         canvas.fillRect(0, 118, 240, 17, PANEL);
         canvas.setFont(&kCjk12);
         printAt(fitEnd(pronunciation::message(), 230), 4, 120, ACCENT);
+    }
+    if(favoriteNoticeUntil && !selectionLookupQueued) {
+        canvas.fillRect(0,118,240,17,PANEL);canvas.setFont(&kCjk12);printHintAt(favoriteNotice,4,120,232);
     }
     if(brightnessNoticeUntil && !selectionLookupQueued) {
         canvas.fillRect(0,118,240,17,PANEL);canvas.setFont(&kCjk12);
@@ -1243,6 +1389,7 @@ void printInputState() {
     if(textSelection.active() && !selectionLookupQueued && range.end-range.begin<=dict::kMaxWordBytes) {
         std::string raw;if(readSelectionBytes(range,raw))Serial.printf("SELECTION_TEXT: %s\n",textsel::queryText(raw).c_str());
     }
+    Serial.printf("FAVORITES_NAV reader=%d selected=%d start=%d\n",favoriteReaderActive,favoriteSelected,std::max(0,favoriteSelected-3));
     if(!selectionNotice.empty())Serial.printf("SELECTION_NOTE: %s\n",selectionNotice.c_str());
     if (page == Page::Definition && wikiMode) {
         Serial.printf("WIKI_PAGE page=%lu pages=%lu offset=%lu next=%lu bytes=%lu end=%d absolute=%llu\n",(unsigned long)wikiPager.page(),
@@ -1300,14 +1447,20 @@ void serialCommand() {
             else if (pronunciation::busy() && command != "status" && command != "audio status" && command != "audio stop" && command != "screenshot" && command != "press pronounce" && command != "press brightness-up" && command != "press brightness-down")
                 Serial.println("ERR audio busy; use audio stop");
             else if (command.rfind("put ", 0) == 0 || command.rfind("putaudio ", 0) == 0 || command.rfind("putwiki ",0)==0) receiveFile(command);
+            else if(command=="favorites list") {
+                Serial.printf("FAVORITES count=%u revision=%llu ready=%d\n",unsigned(favoriteStore.book.entries.size()),(unsigned long long)favoriteStore.book.revision,favoriteStore.ready);
+                for(const auto& item:favoriteStore.book.entries)Serial.printf("FAVORITE order=%llu source=%s word=%s\n",(unsigned long long)item.added,item.source.c_str(),item.word.c_str());
+            }
             else if (command == "sd dictionaries") listSdDictionaries();
             else if (command.rfind("sd remove-dictionary ",0)==0) removeSdDictionary(command.substr(21));
             else if (command == "status") {
-                Serial.printf("CardputerDict 0.7.7 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
+                Serial.printf("CardputerDict 0.8.2 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
                               (unsigned long)(wikiMode ? (wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0) : usingSd ? dictionary().count() : kDemoCount), wikiMode ? "中文维基百科" : sourceName.c_str(), sourceDirection());
                 Serial.printf("display=%dx%d rotation=%u\n", screen().width(), screen().height(), unsigned(screen().getRotation()));
                 Serial.printf("boot_ready_ms=%lu\n", (unsigned long)bootReadyMs);
                 Serial.printf("BACKLIGHT level=%u levels=16 pwm=%u saved=%d\n",brightnessLevel,screen().getBrightness(),brightnessSaved);
+                Serial.printf("FAVORITES count=%u revision=%llu ready=%d recovered=%d selected=%d\n",unsigned(favoriteStore.book.entries.size()),
+                    (unsigned long long)favoriteStore.book.revision,favoriteStore.ready,favoriteStore.recovered,favoriteSelected);
                 keyboard::diagnostics();
                 Serial.printf("navigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=%lu\n",(unsigned long)directionRepeatEvents);
                 device::diagnostics();
@@ -1406,13 +1559,15 @@ void serialCommand() {
                 }
             } else if (command == "keytest-hold-backspace") {
                 const uint8_t key = 13;
-                Serial.println(page == Page::Search && keyboard::injectTaps(&key, 1, 1200, 4) ? "KEYTEST backspace held_ms=1200" : "ERR keytest busy");
+                Serial.println((page == Page::Search || page == Page::Definition) && keyboard::injectTaps(&key, 1, 1200, 4) ? "KEYTEST backspace held_ms=1200" : "ERR keytest busy");
             } else if (command == "input state") {
                 printInputState();
             } else if (command.rfind("press ", 0) == 0) {
                 const auto key = command.substr(6);
                 Keyboard_Class::KeysState state;
                 if (key == "select" || key == "ctrl-f") {state.ctrl=true;handleKey(5,2,state);}
+                else if(key=="favorite" || key=="ctrl-d") {state.ctrl=true;handleKey(4,2,state);}
+                else if(key=="favorites" || key=="fn-b") {state.fn=true;handleKey(7,3,state);}
                 else if (key == "ctrl-s") {state.ctrl=true;handleKey(3,2,state);}
                 else if (key == "query-selection") {state.ctrl=true;handleKey(13,2,state);}
                 else if (key == "ctrl-up") {state.ctrl=true;handleKey(11,2,state);}
@@ -1542,6 +1697,7 @@ void loop() {
     if(selectionBlink.update(millis(),page==Page::Definition && textSelection.active() && !selectionLookupQueued && !pronunciation::busy()))dirty=true;
     if (pronunciation::changed()) { audioNoticeUntil = millis() + 2500; dirty = true; }
     if (audioNoticeUntil && int32_t(millis() - audioNoticeUntil) >= 0) { audioNoticeUntil = 0; dirty = true; }
+    if(favoriteNoticeUntil && int32_t(millis()-favoriteNoticeUntil)>=0) {favoriteNoticeUntil=0;dirty=true;}
     if(brightnessNoticeUntil && int32_t(millis()-brightnessNoticeUntil)>=0) {brightnessNoticeUntil=0;dirty=true;}
     // Repeated deletion must not wait for an SD lookup between every repeat.
     // Keep the input responsive, then refresh matches after physical release.

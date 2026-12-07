@@ -1,4 +1,4 @@
-# CardputerDict 0.7.7
+# CardputerDict 0.8.2
 
 M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅读器。启动自动识别设备，支持中文拼音、英汉/汉英查词、IPA音标、简繁字形回退和英语单词朗读。查词与百科阅读无需联网或PSRAM。
 
@@ -10,7 +10,7 @@ M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅
 
 阅读释义或百科时，**Ctrl+F**显示闪烁竖线光标；方向键移动（支持长按连发），**Ctrl+方向键**扩展/缩小高亮范围，**Enter**查询，状态栏立即显示“查询中…”。优先当前词库，未命中时自动尝试英汉/汉英。支持跨行、跨页选择；Ctrl+F、反引号或退格取消选词。未找到时保留原页和选区。详见[选词操作说明](docs/TEXT_SELECTION.md)。
 
-0.7.7为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
+0.8.2为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
 
 ## 下载
 
@@ -76,6 +76,8 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 | 按键 | 操作 |
 |---|---|
 | Tab / Shift+Tab | 根据SD已安装词库正向 / 反向循环；保留当前查询词，阅读时保留实际词头；标准数据包为英汉 → 汉英 → 百科 |
+| Ctrl+D | 收藏/取消当前阅读词条或列表选中项；收藏夹内取消所选收藏 |
+| Fn+B | 打开/返回收藏夹；最新收藏在最上，方向键选择、Enter打开 |
 | Ctrl+Space | 拼音 / 直接输入，保持当前词库 |
 | Ctrl+F（阅读页） | 开启/关闭释义光标选词 |
 | Ctrl+方向键（选词中） | 扩展/缩小选择范围，支持长按连发 |
@@ -101,6 +103,10 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 音频整理和迁移见 [英语朗读说明](docs/PRONUNCIATION.md#音频导入)。迁移旧音频需新建 `en` 目录，不能只删除旧目录中的文件。
 
+从收藏夹打开词条后，退格、反引号或Fn+B返回收藏夹，保持该条目的选中与滚动位置；普通查询的词条仍返回查询列表。
+
+收藏夹保存在SD根目录的 `favorites/a.bin` 与 `favorites/b.bin`，按收藏先后倒序，重启保留；同词在不同词库可分别收藏。取消后重新收藏会移到最上，打开已有收藏不会改变时间顺序；缺少原词库时仍保留收藏。最多256条、序列化数据32KiB，满时提示并保留现有条目。
+
 ## 数据范围与限制
 
 - ECDICT：770,611个英文词头；CC-CEDICT派生汉英：198,650个简繁词头；拼音：85,610种整词代码。
@@ -112,7 +118,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 ```sh
 python3 -m platformio run -e cardputer
-python3 tools/package_firmware.py --version 0.7.7 --output build/release-v0.7.7
+python3 tools/package_firmware.py --version 0.8.2 --output build/release-v0.8.2
 python3 -m platformio run -e cardputer -t upload --upload-port /dev/cu.usbmodemXXXX
 sh tools/test.sh
 ```

@@ -1,0 +1,44 @@
+{
+  "version": "0.8.0",
+  "chip": "ESP32-S3",
+  "flash_size": "8MB",
+  "rom_boot_mode": "DIO",
+  "flash_frequency": "80MHz",
+  "component_bytes_unchanged": true,
+  "nvs_blank_in_merged": true,
+  "firmware": {
+    "CardputerDict-0.8.0-app.bin": {
+      "bytes": 3577664,
+      "sha256": "94ff78cef70afac159482959859144278d143756001a344d07cffdc91d97019d",
+      "address": "0x10000"
+    },
+    "CardputerDict-0.8.0-merged.bin": {
+      "bytes": 3643200,
+      "sha256": "3a7bf544c94c8ad2676c76076af7e142528366f0d22c73598739693b28ed6817",
+      "address": "0x0"
+    }
+  },
+  "feature": "Source-aware persistent favorites ordered newest first",
+  "controls": {
+    "Ctrl+D": "toggle favorite",
+    "Fn+B": "open/return favorites",
+    "arrows": "select favorite",
+    "Enter": "open in original dictionary"
+  },
+  "favorites": {
+    "max_entries": 256,
+    "max_serialized_bytes": 32768,
+    "storage": [
+      "/favorites/a.bin",
+      "/favorites/b.bin"
+    ],
+    "order": "persisted collection sequence descending",
+    "reopening_changes_order": false
+  },
+  "native_executables_passed": 17,
+  "python_tests_passed": 41,
+  "device_model": "Cardputer",
+  "device_test": "passed",
+  "sample_favorites_cleaned_up": true,
+  "published": false
+}
