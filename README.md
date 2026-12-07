@@ -1,4 +1,4 @@
-# CardputerDict 0.7.5
+# CardputerDict 0.7.7
 
 M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅读器。启动自动识别设备，支持中文拼音、英汉/汉英查词、IPA音标、简繁字形回退和英语单词朗读。查词与百科阅读无需联网或PSRAM。
 
@@ -10,7 +10,7 @@ M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅
 
 阅读释义或百科时，**Ctrl+F**显示闪烁竖线光标；方向键移动（支持长按连发），**Ctrl+方向键**扩展/缩小高亮范围，**Enter**查询，状态栏立即显示“查询中…”。优先当前词库，未命中时自动尝试英汉/汉英。支持跨行、跨页选择；Ctrl+F、反引号或退格取消选词。未找到时保留原页和选区。详见[选词操作说明](docs/TEXT_SELECTION.md)。
 
-0.7.5为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
+0.7.7为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
 
 ## 下载
 
@@ -88,6 +88,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 | Space / Enter | 阅读下一页；所有阅读翻页首尾循环 |
 | Backspace / 反引号 | 删除字符 / 返回；Fn+Backspace清空 |
 | Fn+P | 英语词典词条朗读 / 停止；Fn+=、Fn+-调音量 |
+| Fn+[ / Fn+] | 调暗 / 调亮背光，共16级对数亮度（第1档为原0.7.6的8/16），每次一级；自动保存并在重启后恢复 |
 | Fn+W | 在设备输入2.4GHz WiFi；密码不需要上传到电脑 |
 | Fn+H / G0 | 帮助 |
 | Fn+R / Fn+Shift+R | 重载SD缓存 / 强制重建原词库索引 |
@@ -111,7 +112,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 ```sh
 python3 -m platformio run -e cardputer
-python3 tools/package_firmware.py --version 0.7.5 --output build/release-v0.7.5
+python3 tools/package_firmware.py --version 0.7.7 --output build/release-v0.7.7
 python3 -m platformio run -e cardputer -t upload --upload-port /dev/cu.usbmodemXXXX
 sh tools/test.sh
 ```

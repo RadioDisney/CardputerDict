@@ -1,0 +1,99 @@
+{
+  "initial": "=1\nINDEX /dictionaries/ecdict.ifo mode=cache ms=1525 bytes=48228 saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=3129\nCardputerDict ready. Commands: status, lookup apple, reload\r\nCardputerDict 0.7.6 board=14 heap=93944 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=3129\nBACKLIGHT level=16 levels=16 pwm=255 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=72511 max_interval_us=1000\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=4000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=1525 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93944\nCMD_DONE\r\n",
+  "selection_preserved": "BACKLIGHT level=16 levels=16 pwm=255 saved=1\nSTATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin\nSOURCE /dictionaries/ecdict.ifo\nMODE dictionary\nTEXT_SELECTION active=1 cursor=1 begin=0 end=1 row=0 column=1\nSELECTION_UI cursor_visible=1 lookup_pending=0 blink_ms=500 direction_repeats=0\nSELECTION_TEXT: /\nTEXT: /'æpl/\nn. 苹果, 家伙\n[医] 苹果\n\n复数: apples\nDEFINITION page=0 pages=2\nCMD_DONE\r\n",
+  "wifi_editor_preserved": "WIFI_EDITOR active=1 field=0 ssid_bytes=9 password_bytes=0\nCMD_DONE\r\n",
+  "minimum": "CardputerDict 0.7.6 board=14 heap=93384 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=3129\nBACKLIGHT level=1 levels=16 pwm=4 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=74004 max_interval_us=1148\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=4000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=1525 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93384\nCMD_DONE\r\n",
+  "log_curve": [
+    {
+      "level": 2,
+      "pwm": 5
+    },
+    {
+      "level": 3,
+      "pwm": 7
+    },
+    {
+      "level": 4,
+      "pwm": 9
+    },
+    {
+      "level": 5,
+      "pwm": 12
+    },
+    {
+      "level": 6,
+      "pwm": 16
+    },
+    {
+      "level": 7,
+      "pwm": 21
+    },
+    {
+      "level": 8,
+      "pwm": 28
+    },
+    {
+      "level": 9,
+      "pwm": 37
+    },
+    {
+      "level": 10,
+      "pwm": 48
+    },
+    {
+      "level": 11,
+      "pwm": 64
+    },
+    {
+      "level": 12,
+      "pwm": 84
+    },
+    {
+      "level": 13,
+      "pwm": 111
+    },
+    {
+      "level": 14,
+      "pwm": 147
+    },
+    {
+      "level": 15,
+      "pwm": 193
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    }
+  ],
+  "maximum": "CardputerDict 0.7.6 board=14 heap=93240 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=3129\nBACKLIGHT level=16 levels=16 pwm=255 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=74456 max_interval_us=1148\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=4000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=1525 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93240\nCMD_DONE\r\n",
+  "restart": "RESTARTING\r\nESP-ROM:esp32s3-20210327\r\nBuild:Mar 27 2021\r\nrst:0xc (RTC_SW_CPU_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)\r\nSaved PC:0x420d850a\r\nSPIWP:0xee\r\nmode:DIO, clock div:1\r\nload:0x3fce3808,len:0x4bc\r\nload:0x403c9700,len:0xbd8\r\nload:0x403cc700,len:0x2a0c\r\nentry 0x403c98d0\r\nE (608) esp_core_dump_flash: No core dump partition found!\r\nE (608) esp_core_dump_flash: No core dump partition found!\r\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nSD mounted frequency=10000000 card_type=3 size_mb=7540 dirs_ready=1\nINDEX /dictionaries/ecdict.ifo mode=cache ms=895 bytes=48228 saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=2175\nCardputerDict ready. Commands: status, lookup apple, reload\r\n",
+  "restored": "CardputerDict 0.7.6 board=14 heap=93780 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=2175\nBACKLIGHT level=8 levels=16 pwm=28 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=2 max_interval_us=619\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=895 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93780\nCMD_DONE\r\n",
+  "audio_shortcut": {
+    "start": "AUDIO start word=apple format=mp3 rate=48000 channels=1 path=/audio/cache/en/apple.mp3\nAUDIO local=/audio/cache/en/apple.mp3\nAUDIO state=playing word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path=/audio/cache/en/apple.mp3 heap=32408\nCMD_DONE\r\n",
+    "change": "BACKLIGHT level=9 levels=16 pwm=37 saved=1\nSTATE direction=en-zh query=apple composition= page=0 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin\nSOURCE /dictionaries/ecdict.ifo\nMODE dictionary\nTEXT_SELECTION active=0 cursor=0 begin=0 end=0 row=0 column=0\nSELECTION_UI cursor_visible=0 lookup_pending=0 blink_ms=500 direction_repeats=0\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=93488\nCMD_DONE\r\n"
+  },
+  "wiki": "BACKLIGHT level=8 levels=16 pwm=28 saved=1\nSTATE direction=wiki query=苹果 composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=pinyin\nSOURCE @wiki\nMODE wikipedia\nTEXT_SELECTION active=0 cursor=0 begin=0 end=0 row=0 column=0\nSELECTION_UI cursor_visible=0 lookup_pending=0 blink_ms=500 direction_repeats=0\nWIKI_PAGE page=0 pages=0 offset=0 next=159 bytes=17514 end=0 absolute=45784743\nWIKI_LINE: 苹果（Malus domestica bn）是\nWIKI_LINE: 蔷薇科桃亚科苹果族苹果属植物\nWIKI_LINE: ，为落叶乔木，在世界上广泛种\nWIKI_LINE: 植。果实又称林檎或柰（古汉语\nCMD_DONE\r\n",
+  "final": "CardputerDict 0.7.6 board=14 heap=55808 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=2175\nBACKLIGHT level=16 levels=16 pwm=255 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=15515 max_interval_us=1241\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=198650 ime=85610\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=895 saved=0\ncache path=/dictionaries/cedict.ifo mode=cache load_ms=475 saved=0\ncache path=/dictionaries/pinyin.ifo mode=cache load_ms=346 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=55808\nCMD_DONE\r\n",
+  "passed": true
+}

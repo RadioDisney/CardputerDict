@@ -1,0 +1,21 @@
+{
+  "version": "0.7.6",
+  "chip": "ESP32-S3",
+  "flash_size": "8MB",
+  "rom_boot_mode": "DIO",
+  "flash_frequency": "80MHz",
+  "component_bytes_unchanged": true,
+  "nvs_blank_in_merged": true,
+  "firmware": {
+    "CardputerDict-0.7.6-app.bin": {
+      "bytes": 3567408,
+      "sha256": "59bef2125747f1d9c4e1321255c1549fd55a5eb018b5236838d2e97723b55346",
+      "address": "0x10000"
+    },
+    "CardputerDict-0.7.6-merged.bin": {
+      "bytes": 3632944,
+      "sha256": "287211f2408fa01806d400d013212990df65cf289f3795f660737b559bbc0dea",
+      "address": "0x0"
+    }
+  }
+}

@@ -32,6 +32,8 @@ c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include 
 build/tests/cursor_blink_test
 c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include tests/navigation_repeat_test.cpp -o build/tests/navigation_repeat_test
 build/tests/navigation_repeat_test
+c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include tests/backlight_test.cpp -o build/tests/backlight_test
+build/tests/backlight_test
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 if [ -f sdcard/dictionaries/ecdict.ifo ]; then
     build/tests/core_test sdcard/dictionaries/ecdict

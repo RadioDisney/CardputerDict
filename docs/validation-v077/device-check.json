@@ -1,0 +1,68 @@
+{
+  "migration_old8_to_new1": " saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=3127\nCardputerDict ready. Commands: status, lookup apple, reload\r\nCardputerDict 0.7.7 board=14 heap=93780 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=3127\nBACKLIGHT level=1 levels=16 pwm=28 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=28578 max_interval_us=1000\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=4000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=1524 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93780\nCMD_DONE\r\n",
+  "curve": [
+    {
+      "level": 2,
+      "pwm": 32
+    },
+    {
+      "level": 3,
+      "pwm": 38
+    },
+    {
+      "level": 4,
+      "pwm": 44
+    },
+    {
+      "level": 5,
+      "pwm": 50
+    },
+    {
+      "level": 6,
+      "pwm": 58
+    },
+    {
+      "level": 7,
+      "pwm": 68
+    },
+    {
+      "level": 8,
+      "pwm": 79
+    },
+    {
+      "level": 9,
+      "pwm": 91
+    },
+    {
+      "level": 10,
+      "pwm": 105
+    },
+    {
+      "level": 11,
+      "pwm": 122
+    },
+    {
+      "level": 12,
+      "pwm": 141
+    },
+    {
+      "level": 13,
+      "pwm": 164
+    },
+    {
+      "level": 14,
+      "pwm": 190
+    },
+    {
+      "level": 15,
+      "pwm": 220
+    },
+    {
+      "level": 16,
+      "pwm": 255
+    }
+  ],
+  "restart": "RESTARTING\r\nESP-ROM:esp32s3-20210327\r\nBuild:Mar 27 2021\r\nrst:0xc (RTC_SW_CPU_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)\r\nSaved PC:0x420d857e\r\nSPIWP:0xee\r\nmode:DIO, clock div:1\r\nload:0x3fce3808,len:0x4bc\r\nload:0x403c9700,len:0xbd8\r\nload:0x403cc700,len:0x2a0c\r\nentry 0x403c98d0\r\nE (608) esp_core_dump_flash: No core dump partition found!\r\nE (608) esp_core_dump_flash: No core dump partition found!\r\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nSD mounted frequency=10000000 card_type=3 size_mb=7540 dirs_ready=1\nINDEX /dictionaries/ecdict.ifo mode=cache ms=894 bytes=48228 saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=2175\nCardputerDict ready. Commands: status, lookup apple, reload\r\n",
+  "final": "CardputerDict 0.7.7 board=14 heap=93780 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=2175\nBACKLIGHT level=1 levels=16 pwm=28 saved=1\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=3 max_interval_us=989\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=894 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93780\nCMD_DONE\r\n",
+  "passed": true
+}

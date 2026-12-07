@@ -1,6 +1,8 @@
 #include <M5Cardputer.h>
 #include <SD.h>
 #include <SPI.h>
+#include <Preferences.h>
+#include "backlight.h"
 #include "dict_core.h"
 #include "demo_data.h"
 #include "pinyin_data.h"
@@ -92,6 +94,9 @@ bool searchPending = false;
 uint32_t searchAt = 0;
 uint32_t bootReadyMs = 0;
 uint32_t audioNoticeUntil = 0;
+uint8_t brightnessLevel=backlight::kDefaultLevel;
+uint32_t brightnessNoticeUntil=0;
+bool brightnessSaved=true;
 bool audioIndexesSuspended = false;
 std::string audioRestorePath, wifiSsid, wifiPassword, wifiError;
 int wifiField = 0;
@@ -100,6 +105,39 @@ Page page = Page::Search;
 Page wifiReturnPage = Page::Search;
 
 M5GFX& screen() { return M5Cardputer.Display; }
+void loadBrightness() {
+    Preferences preferences;
+    if(preferences.begin("carddict-ui",false)) {
+        const bool hasLevel=preferences.isKey("bl-level2");
+        const auto stored=preferences.getUChar("bl-level2",backlight::kDefaultLevel);
+        brightnessLevel=hasLevel?backlight::clampLevel(stored):
+            preferences.isKey("bl-level")?backlight::fromLegacyLevel(preferences.getUChar("bl-level",14)):
+            preferences.isKey("brightness")?backlight::fromPercent(preferences.getUChar("brightness",60)):
+            backlight::kDefaultLevel;
+        // Keep actual brightness when migrating the earlier, darker 16-step
+        // curve. Its 8/16 (28) is now the new 1/16; older percentages migrate too.
+        if(!hasLevel || stored!=brightnessLevel)
+            brightnessSaved=preferences.putUChar("bl-level2",brightnessLevel)==1;
+        preferences.end();
+    } else brightnessSaved=false;
+    screen().setBrightness(backlight::pwm(brightnessLevel));
+}
+
+void changeBrightness(int direction) {
+    const auto next=backlight::adjust(brightnessLevel,direction);
+    if(next!=brightnessLevel || !brightnessSaved) {
+        brightnessLevel=next;screen().setBrightness(backlight::pwm(brightnessLevel));
+        Preferences preferences;
+        brightnessSaved=preferences.begin("carddict-ui",false);
+        if(brightnessSaved) {
+            brightnessSaved=preferences.putUChar("bl-level2",brightnessLevel)==1;
+            preferences.end();
+        }
+    }
+    brightnessNoticeUntil=millis()+2500;dirty=true;
+    Serial.printf("BACKLIGHT level=%u levels=16 pwm=%u saved=%d\n",brightnessLevel,screen().getBrightness(),brightnessSaved);
+}
+
 bool loadLexicon(SdLexicon& lexicon, const std::string& path, bool rebuild = false);
 void switchDirection(bool chinese);
 void enterWiki();
@@ -153,7 +191,7 @@ std::string fitTail(std::string text, int width) {
 void printHintAt(const std::string& text, int x, int y, int width=230) {
     static const char* const keys[] = {
         "Ctrl+方向键", "Ctrl+方向", "Ctrl+Space", "Shift+Tab", "Fn+退格",
-        "Ctrl+F", "Fn+P", "Fn+W", "Fn+R", "Fn+H", "Fn+=", "Fn+-",
+        "Ctrl+F", "Fn+[", "Fn+]", "Fn+P", "Fn+W", "Fn+R", "Fn+H", "Fn+=", "Fn+-",
         "Enter", "Backspace", "Tab", "方向键", "空格/数字", "空格", "数字", "左右", "上下", "Fn", "`"
     };
     const auto visible=fitEnd(text,width);
@@ -773,6 +811,9 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
     if(selectionLookupQueued)return;
     auto state=physicalState;
     state.fn=keyboard::directionFn(base,physicalState.fn);
+    if(physicalState.fn && !physicalState.ctrl && !physicalState.alt && !physicalState.opt && (base=='[' || base==']')) {
+        changeBrightness(base=='['?-1:1);return;
+    }
     if (pronunciation::busy()) {
         if (base == '`' || (state.fn && base == 'p')) pronunciation::stop();
         else if (state.fn && base == '=') pronunciation::volume(16);
@@ -966,9 +1007,9 @@ void render() {
         if(wifiError.empty())printHintAt("`取消，空密码连接开放网络",5,120);
         else printAt(fitEnd(wifiError,230),5,120,FG);
     } else if (page == Page::Help) {
-        canvas.setFont(&kBodyFont);
-        const char* help[] = {"Tab词库 Shift+Tab反向", "Ctrl+Space 拼音/直接输入", "Ctrl+F选词 Enter查询", "方向键选择/翻页 Fn标点", "空格/数字选词 左右翻候选", "Fn+退格清空  ` 返回", wikiMode?"Fn+R重载  ` 返回搜索":"Fn+P朗读 Fn+W设置WiFi"};
-        for (size_t i = 0; i < 7; ++i) printHintAt(help[i], 4, 23 + int(i) * 16,232);
+        canvas.setFont(&kCjk12);
+        const std::string help[] = {"Tab词库 Shift+Tab反向", "Ctrl+Space 拼音/直接输入", "Ctrl+F选词 Enter查询", "方向键选择/翻页 Fn标点", "空格/数字选词 左右翻候选", "Fn+退格清空  ` 返回", wikiMode?"Fn+R重载  ` 返回搜索":"Fn+P朗读 Fn+W设置WiFi", "Fn+[暗 Fn+]亮 亮度"+std::to_string(brightnessLevel)+"/16"};
+        for (size_t i = 0; i < sizeof(help)/sizeof(help[0]); ++i) printHintAt(help[i], 4, 22 + int(i) * 14,232);
     } else if (page == Page::Definition) {
         canvas.setFont(&kCjk16);
         printAt(fitEnd(headword, 228), 5, 21, ACCENT);
@@ -1041,6 +1082,11 @@ void render() {
         canvas.fillRect(0, 118, 240, 17, PANEL);
         canvas.setFont(&kCjk12);
         printAt(fitEnd(pronunciation::message(), 230), 4, 120, ACCENT);
+    }
+    if(brightnessNoticeUntil && !selectionLookupQueued) {
+        canvas.fillRect(0,118,240,17,PANEL);canvas.setFont(&kCjk12);
+        if(brightnessSaved)printHintAt("亮度 "+std::to_string(brightnessLevel)+"/16  Fn+[暗 Fn+]亮",4,120,232);
+        else printAt("亮度已调整，保存失败",4,120,ACCENT);
     }
     canvas.pushSprite(0, 0);
     if(selectionLookupQueued && !selectionLookupShown) {
@@ -1251,16 +1297,17 @@ void serialCommand() {
         if (c == '\r') continue;
         if (c == '\n') {
             if (overflow) Serial.println("ERR command too long");
-            else if (pronunciation::busy() && command != "status" && command != "audio status" && command != "audio stop" && command != "screenshot" && command != "press pronounce")
+            else if (pronunciation::busy() && command != "status" && command != "audio status" && command != "audio stop" && command != "screenshot" && command != "press pronounce" && command != "press brightness-up" && command != "press brightness-down")
                 Serial.println("ERR audio busy; use audio stop");
             else if (command.rfind("put ", 0) == 0 || command.rfind("putaudio ", 0) == 0 || command.rfind("putwiki ",0)==0) receiveFile(command);
             else if (command == "sd dictionaries") listSdDictionaries();
             else if (command.rfind("sd remove-dictionary ",0)==0) removeSdDictionary(command.substr(21));
             else if (command == "status") {
-                Serial.printf("CardputerDict 0.7.5 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
+                Serial.printf("CardputerDict 0.7.7 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
                               (unsigned long)(wikiMode ? (wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0) : usingSd ? dictionary().count() : kDemoCount), wikiMode ? "中文维基百科" : sourceName.c_str(), sourceDirection());
                 Serial.printf("display=%dx%d rotation=%u\n", screen().width(), screen().height(), unsigned(screen().getRotation()));
                 Serial.printf("boot_ready_ms=%lu\n", (unsigned long)bootReadyMs);
+                Serial.printf("BACKLIGHT level=%u levels=16 pwm=%u saved=%d\n",brightnessLevel,screen().getBrightness(),brightnessSaved);
                 keyboard::diagnostics();
                 Serial.printf("navigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=%lu\n",(unsigned long)directionRepeatEvents);
                 device::diagnostics();
@@ -1392,6 +1439,12 @@ void serialCommand() {
                 else if (key == "fn-shift-down") {state.fn=state.shift=true;handleKey(11,3,state);}
                 else if (key == "fn-shift-left") {state.fn=state.shift=true;handleKey(10,3,state);}
                 else if (key == "fn-shift-right") {state.fn=state.shift=true;handleKey(12,3,state);}
+                else if(key=="brightness-up" || key=="brightness-down" || key=="fn-h" || key=="volume-up" || key=="volume-down") {
+                    const char base=key=="brightness-up"?']':key=="brightness-down"?'[':key=="fn-h"?'h':key=="volume-up"?'=':'-';
+                    state.fn=true;
+                    for(int row=0;row<4;++row)for(int column=0;column<14;++column)
+                        if(M5Cardputer.Keyboard.getKeyValue({column,row}).value_first==base)handleKey(column,row,state);
+                }
                 else if (key == "pronounce") { state.fn = true; handleKey(10, 1, state); }
                 else if (key.size() == 1) injectCharacter(key[0]);
                 else Serial.println("ERR unknown key");
@@ -1435,7 +1488,7 @@ void setup() {
     pronunciation::begin();
     pronunciation::setPrepareNetwork(prepareAudioNetwork);
     screen().setRotation(0);  // M5GFX includes Cardputer's panel rotation offset.
-    screen().setBrightness(150);
+    loadBrightness();
     canvas.setColorDepth(16);
     spriteReady = canvas.createSprite(screen().width(), screen().height()) != nullptr;
     if (!spriteReady) {
@@ -1489,6 +1542,7 @@ void loop() {
     if(selectionBlink.update(millis(),page==Page::Definition && textSelection.active() && !selectionLookupQueued && !pronunciation::busy()))dirty=true;
     if (pronunciation::changed()) { audioNoticeUntil = millis() + 2500; dirty = true; }
     if (audioNoticeUntil && int32_t(millis() - audioNoticeUntil) >= 0) { audioNoticeUntil = 0; dirty = true; }
+    if(brightnessNoticeUntil && int32_t(millis()-brightnessNoticeUntil)>=0) {brightnessNoticeUntil=0;dirty=true;}
     // Repeated deletion must not wait for an SD lookup between every repeat.
     // Keep the input responsive, then refresh matches after physical release.
     if (searchPending && !(keyboard::heldKeys() & keyboard::keyBit(13, 0)) && int32_t(millis() - searchAt) >= 0) refreshMatches();

@@ -1,0 +1,45 @@
+{
+  "version": "0.7.7",
+  "chip": "ESP32-S3",
+  "flash_size": "8MB",
+  "rom_boot_mode": "DIO",
+  "flash_frequency": "80MHz",
+  "component_bytes_unchanged": true,
+  "nvs_blank_in_merged": true,
+  "firmware": {
+    "CardputerDict-0.7.7-app.bin": {
+      "bytes": 3567568,
+      "sha256": "427d1a3fa1f9c4366c878f94626c167012c04deddbe2e88591375657131ddf3a",
+      "address": "0x10000"
+    },
+    "CardputerDict-0.7.7-merged.bin": {
+      "bytes": 3633104,
+      "sha256": "8d342bfcb55fbd51ae973b4582bf3ef2f9b9ebd23cd195e4ceedea8762b0ecd9",
+      "address": "0x0"
+    }
+  },
+  "brightness_levels": 16,
+  "driver_values": [
+    28,
+    32,
+    38,
+    44,
+    50,
+    58,
+    68,
+    79,
+    91,
+    105,
+    122,
+    141,
+    164,
+    190,
+    220,
+    255
+  ],
+  "minimum_equals_v076_level": 8,
+  "device_model": "Cardputer",
+  "device_test": "passed",
+  "final_brightness_level": 1,
+  "published": false
+}

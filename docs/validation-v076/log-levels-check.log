@@ -1,0 +1,90 @@
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93944
+lookup apple
+press brightness-down BACKLIGHT level=15 levels=16 pwm=193 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press ctrl-f STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press ctrl-right STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+input state STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press ctrl-f STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+wifi
+wifi state
+press brightness-down BACKLIGHT level=15 levels=16 pwm=193 saved=1 | STATE direction=en-zh query=apple composition= page=3 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+wifi state
+press ` STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=14 levels=16 pwm=147 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=13 levels=16 pwm=111 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=12 levels=16 pwm=84 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=11 levels=16 pwm=64 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=10 levels=16 pwm=48 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=9 levels=16 pwm=37 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=8 levels=16 pwm=28 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=7 levels=16 pwm=21 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=6 levels=16 pwm=16 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=5 levels=16 pwm=12 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=4 levels=16 pwm=9 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=3 levels=16 pwm=7 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=2 levels=16 pwm=5 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=1 levels=16 pwm=4 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=1 levels=16 pwm=4 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93384
+press brightness-up BACKLIGHT level=2 levels=16 pwm=5 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=3 levels=16 pwm=7 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=4 levels=16 pwm=9 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=5 levels=16 pwm=12 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=6 levels=16 pwm=16 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=7 levels=16 pwm=21 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=8 levels=16 pwm=28 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=9 levels=16 pwm=37 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=10 levels=16 pwm=48 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=11 levels=16 pwm=64 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=12 levels=16 pwm=84 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=13 levels=16 pwm=111 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=14 levels=16 pwm=147 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=15 levels=16 pwm=193 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93240
+press volume-down STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=95 frames=0 peak=0 path= heap=93240
+press volume-up STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93240
+press brightness-down BACKLIGHT level=15 levels=16 pwm=193 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=14 levels=16 pwm=147 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=13 levels=16 pwm=111 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=12 levels=16 pwm=84 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=11 levels=16 pwm=64 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=10 levels=16 pwm=48 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=9 levels=16 pwm=37 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-down BACKLIGHT level=8 levels=16 pwm=28 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=8 levels=16 pwm=28 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93096
+status BACKLIGHT level=8 levels=16 pwm=28 saved=1 | AUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path= heap=93780
+speaklocal apple AUDIO start word=apple format=mp3 rate=48000 channels=1 path=/audio/cache/en/apple.mp3 | AUDIO local=/audio/cache/en/apple.mp3 | AUDIO state=playing word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=0 peak=0 path=/audio/cache/en/apple.mp3 heap=32408
+press brightness-up BACKLIGHT level=9 levels=16 pwm=37 saved=1 | STATE direction=en-zh query=apple composition= page=0 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+lookup 苹果
+press tab STATE direction=wiki query=苹果 composition= page=0 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=pinyin
+press enter STATE direction=wiki query=苹果 composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=pinyin
+press brightness-down BACKLIGHT level=8 levels=16 pwm=28 saved=1 | STATE direction=wiki query=苹果 composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=pinyin
+lookup apple
+press fn-h STATE direction=en-zh query=apple composition= page=2 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press ` STATE direction=en-zh query=apple composition= page=0 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+lookup apple
+press brightness-up BACKLIGHT level=9 levels=16 pwm=37 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=10 levels=16 pwm=48 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=11 levels=16 pwm=64 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=12 levels=16 pwm=84 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=13 levels=16 pwm=111 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=14 levels=16 pwm=147 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=15 levels=16 pwm=193 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+press brightness-up BACKLIGHT level=16 levels=16 pwm=255 saved=1 | STATE direction=en-zh query=apple composition= page=1 candidate_page=0 visible=0 candidate_start=0 selected=0 list_start=0 list_rows=4 input=latin
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=55808
+status BACKLIGHT level=16 levels=16 pwm=255 saved=1 | AUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=111 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=55808
+Backlight passed:16 log-spaced levels,1–16 bounds, driver PWM4–255, saved8/16 restored after restart, selection/WiFi/wiki/audio contexts preserved, volume isolated, original brightness/WiFi/volume/SD preserved.
