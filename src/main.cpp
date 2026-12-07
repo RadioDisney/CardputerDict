@@ -8,6 +8,7 @@
 #include "ime_core.h"
 #include "ui_text.h"
 #include "pronunciation.h"
+#include "audio_paths.h"
 #include "key_repeat.h"
 #include "keyboard_input.h"
 #include "navigation_keys.h"
@@ -1074,7 +1075,11 @@ void receiveFile(const std::string& request) {
         base.substr(dot) != ".txt" && base.substr(dot) != ".json"))) {
         Serial.println("ERR only dictionary data and license files allowed"); return;
     }
-    const std::string directory = wikiUpload ? "/wikipedia" : audioUpload ? "/audio/en" : "/dictionaries";
+    const std::string directory = wikiUpload ? "/wikipedia" : audioUpload ?
+        pronunciation::userAudioDirectory(base, [](const std::string& path) {
+            File folder = SD.open(path.c_str(), FILE_READ);
+            return folder && folder.isDirectory();
+        }) : "/dictionaries";
     if (wikiUpload) wikiStorage.close();
     const std::string target = directory + "/" + base;
     const std::string partial = directory + "/." + base + ".part";
@@ -1252,7 +1257,7 @@ void serialCommand() {
             else if (command == "sd dictionaries") listSdDictionaries();
             else if (command.rfind("sd remove-dictionary ",0)==0) removeSdDictionary(command.substr(21));
             else if (command == "status") {
-                Serial.printf("CardputerDict 0.7.4 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
+                Serial.printf("CardputerDict 0.7.5 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
                               (unsigned long)(wikiMode ? (wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0) : usingSd ? dictionary().count() : kDemoCount), wikiMode ? "中文维基百科" : sourceName.c_str(), sourceDirection());
                 Serial.printf("display=%dx%d rotation=%u\n", screen().width(), screen().height(), unsigned(screen().getRotation()));
                 Serial.printf("boot_ready_ms=%lu\n", (unsigned long)bootReadyMs);

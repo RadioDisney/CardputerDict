@@ -1,0 +1,1 @@
+Passed: both dictionary cycles retain query, reader carries actual headword, UTF-8 Chinese/wiki retained, stale selection/IME cleared, missing/empty queries retained, WiFi/volume preserved.

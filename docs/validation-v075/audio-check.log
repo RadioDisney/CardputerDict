@@ -1,0 +1,11 @@
+PASS zpr1mp3 /audio/en/z/zpr1mp3.mp3 59.23ms
+PASS zpr1wav /audio/en/z/zpr1wav.wav 45.09ms
+PASS zpr1bad /audio/en/z/zpr1bad.wav 52.59ms
+PASS zpr1cache /audio/cache/en/zpr1cache.mp3 77.55ms
+PASS 3pr1legacy /audio/en/3pr1legacy.mp3 45.8ms
+PASS qpr1legacy /audio/en/qpr1legacy.mp3 53.65ms
+PASS apple /audio/cache/en/apple.mp3 70.15ms
+PASS zpr1mp3 /audio/en/z/zpr1mp3.mp3 90.98ms
+PASS zpr1wav /audio/en/z/zpr1wav.wav 67.18ms
+PASS zpr1cache /audio/cache/en/zpr1cache.mp3 100.31ms
+All PR device checks passed.

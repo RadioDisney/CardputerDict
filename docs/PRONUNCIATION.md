@@ -9,7 +9,8 @@
 - Fn+P：朗读当前选中的英文词条；再按一次停止。
 - Fn+W：设备端输入 2.4 GHz SSID/密码，Tab 切字段，Enter 下一步/保存；反引号取消。
 - Fn+= / Fn+-：音量调节，保存到本机配置。
-- 朗读顺序：SD 用户音频 audio/en → SD 联网缓存 audio/cache/en → 已配置 WiFi 的 HTTPS 获取并缓存。
+- 朗读顺序：SD 用户音频 → SD 联网缓存 audio/cache/en → 已配置 WiFi 的 HTTPS 获取并缓存。
+- 本地音频放入 `audio/en/a/apple.mp3` 等首字母目录，支持 MP3/WAV。无对应字母目录时读取旧平铺路径；目录存在但缺少音频时查缓存。非字母开头的词条仍用平铺路径。
 - 不开机自动联网，获取成功或失败后关闭 WiFi。已缓存文件可断网播放。
 
 ## 实现与内存
@@ -24,6 +25,7 @@
 
 ## 实机验证
 
+- 分目录实测（2026-12-05）：9000 多个单词音频平铺时，`yield` 加载约需 2–3 秒；分目录并重建 `en` 后基本无等待。手动体验，未精确计时。
 - apple.mp3：48 kHz mono，56,208 PCM 帧，峰值 24,918，与主机解码结果一致。
 - hello.wav：48 kHz mono 16-bit，60,096 帧，峰值 25,265。
 - 短小 WAV 8-bit stereo 样本：16 kHz，2,400 帧，峰值 5,120，验证位深转换和立体声播放。
@@ -40,9 +42,36 @@ MP3 原生测试比较内存解码和 16 KB 回调流解码，帧数和峰值一
 
 最终静态 RAM：66,028 字节；Flash：2,071,625 字节。编译、USB 写入及 Flash 摘要校验通过。日志见 docs/validation-v040/。
 
-## 音频导入与发布范围
+## 音频导入
 
-`tools/prepare_audio_pack.py` 可把按词头命名的个人 MP3/WAV 集合生成可复制的 audio/en 目录；`tools/install_audio.py` 通过 USB 安装并回读校验；`tools/check_pronunciation.py` 用于实机回归。
+### 首次导入
+
+把按单词命名的 MP3/WAV 放在 `recordings` 目录，运行：
+
+```sh
+python3 tools/prepare_audio_pack.py recordings pack
+```
+
+脚本标准化文件名并按首字母分目录，如 `Apple.mp3` → `audio/en/a/apple.mp3`。将 `pack/audio` 复制到 SD 卡根目录即可。
+
+也可用 `tools/install_audio.py` 通过 USB 导入；设备有对应字母目录时存入该目录，否则平铺保存。
+
+### 旧音频迁移
+
+已有平铺音频可直接迁移，无需再次标准化。将下面的 `pack` 替换为音频包或 SD 卡根目录：
+
+```sh
+python3 tools/migrate_audio_pack.py pack          # 预览
+python3 tools/migrate_audio_pack.py pack --apply  # 执行
+```
+
+工具直接移动 MP3/WAV、校验文件并更新 `audio-pack.json`。旧 `en` 改名为 `en.before-letter-directories`，再新建 `en`；确认播放正常后可清理旧目录。已有同名备份时需先移走备份。
+
+手动迁移：旧 `en` 改名 → 新建 `en` → 移入字母目录。不要只删除旧文件，FAT32 残留目录项仍可能拖慢查找。已手动迁移的包可加 `--manifest-only --apply` 修复清单。
+
+仍使用旧固件时，整理命令加 `--flat` 生成平铺音频包。
+
+## 发布范围
 
 当前 SD 已有 apple/hello 的本地试听文件和测试中实际获取的词语缓存。源码和公开交付包不包含这些第三方服务录音，也不包含用户 WiFi 凭据；音频许可按各来源分别处理。
 

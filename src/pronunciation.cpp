@@ -1,5 +1,6 @@
 #include "pronunciation.h"
 #include "audio_core.h"
+#include "audio_paths.h"
 #include "pronunciation_ca.h"
 #include "keyboard_input.h"
 #include <M5Cardputer.h>
@@ -72,10 +73,13 @@ drmp3_bool32 tellMp3(void*, drmp3_int64* position) { *position = source.position
 bool openAudio(const std::string& path) {
     closeSource();
     source = SD.open(path.c_str(), FILE_READ);
-    if (!source || source.size() < 32 || source.size() > kMaxAudioBytes) {
+    if (!source) return false;
+    if (source.size() < 32 || source.size() > kMaxAudioBytes) {
         Serial.printf("AUDIO invalid_file path=%s size=%lu\n", path.c_str(), (unsigned long)(source ? source.size() : 0));
         closeSource(); return false;
     }
+    if (prepareNetwork && (ESP.getFreeHeap() < sizeof(drmp3) + 16384 + 30000 ||
+        heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) < sizeof(drmp3) + 2048)) prepareNetwork();
     uint8_t header[12];
     if (source.read(header, sizeof(header)) != sizeof(header) || !source.seek(0)) { Serial.println("AUDIO header_read_failed"); closeSource(); return false; }
     wav = memcmp(header, "RIFF", 4) == 0;
@@ -201,14 +205,14 @@ bool request(const std::string& value, bool sdReady, bool allowOnline) {
     if (!normalize(value, currentWord)) { setNote("请选择英文词条朗读"); return false; }
     if (!sdReady) { setNote("朗读需要 SD 卡"); return false; }
     const auto key = encode(currentWord);
-    for (const auto& path : {"/audio/en/" + key + ".mp3", "/audio/en/" + key + ".wav", "/audio/cache/en/" + key + ".mp3"}) {
-        if (SD.exists(path.c_str())) {
+    if (playLocalAudio(key, [](const std::string& directory) {
+            File folder = SD.open(directory.c_str(), FILE_READ);
+            return folder && folder.isDirectory();
+        }, [](const std::string& path) {
+            if (!startPlayback(path)) return false;
             Serial.printf("AUDIO local=%s\n", path.c_str());
-            if (prepareNetwork && (ESP.getFreeHeap() < sizeof(drmp3) + 16384 + 30000 ||
-                heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) < sizeof(drmp3) + 2048)) prepareNetwork();
-            if (startPlayback(path)) return true;
-        }
-    }
+            return true;
+        })) return true;
     if (!allowOnline) { setNote("没有本地音频"); return false; }
     if (!configured()) { setNote("无本地音频，Fn+W 配置WiFi"); return false; }
     keyboard::audioMode(true);

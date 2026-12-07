@@ -1,0 +1,80 @@
+{
+  "initial": "E (605) esp_core_dump_flash: No core dump partition found!\r\nE (605) esp_core_dump_flash: No core dump partition found!\r\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nSD mounted frequency=10000000 card_type=3 size_mb=7540 dirs_ready=1\nINDEX /dictionaries/ecdict.ifo mode=cache ms=908 bytes=48228 saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=2215\nCardputerDict ready. Commands: status, lookup apple, reload\r\nCardputerDict 0.7.5 board=14 heap=94108 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=2215\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=1 max_interval_us=134\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=0 ime=0\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=908 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word= wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path= heap=94108\nCMD_DONE\r\n",
+  "sharded_mp3": {
+    "word": "zpr1mp3",
+    "path": "/audio/en/z/zpr1mp3.mp3",
+    "start_command_ms": 59.23,
+    "start": "AUDIO start word=zpr1mp3 format=mp3 rate=48000 channels=1 path=/audio/en/z/zpr1mp3.mp3\nAUDIO local=/audio/en/z/zpr1mp3.mp3\nAUDIO state=playing word=zpr1mp3 wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/z/zpr1mp3.mp3 heap=32752\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=zpr1mp3 wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/en/z/zpr1mp3.mp3 heap=93816\nCMD_DONE\r\n"
+  },
+  "sharded_wav": {
+    "word": "zpr1wav",
+    "path": "/audio/en/z/zpr1wav.wav",
+    "start_command_ms": 45.09,
+    "start": "AUDIO start word=zpr1wav format=wav rate=48000 channels=1 path=/audio/en/z/zpr1wav.wav\nAUDIO local=/audio/en/z/zpr1wav.wav\nAUDIO state=playing word=zpr1wav wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/z/zpr1wav.wav heap=81456\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=zpr1wav wifi_configured=1 wifi_connected=0 volume=255 frames=60096 peak=25265 path=/audio/en/z/zpr1wav.wav heap=93816\nCMD_DONE\r\n"
+  },
+  "corrupt_mp3_falls_back_to_wav": {
+    "word": "zpr1bad",
+    "path": "/audio/en/z/zpr1bad.wav",
+    "start_command_ms": 52.59,
+    "start": "AUDIO mp3_init_failed heap=57008 largest=47092 decoder_bytes=32288\nAUDIO start word=zpr1bad format=wav rate=48000 channels=1 path=/audio/en/z/zpr1bad.wav\nAUDIO local=/audio/en/z/zpr1bad.wav\nAUDIO state=playing word=zpr1bad wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/z/zpr1bad.wav heap=81456\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=zpr1bad wifi_configured=1 wifi_connected=0 volume=255 frames=60096 peak=25265 path=/audio/en/z/zpr1bad.wav heap=93816\nCMD_DONE\r\n"
+  },
+  "cache_over_legacy_flat_with_letter_dir": {
+    "word": "zpr1cache",
+    "path": "/audio/cache/en/zpr1cache.mp3",
+    "start_command_ms": 77.55,
+    "start": "AUDIO start word=zpr1cache format=mp3 rate=48000 channels=1 path=/audio/cache/en/zpr1cache.mp3\nAUDIO local=/audio/cache/en/zpr1cache.mp3\nAUDIO state=playing word=zpr1cache wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/cache/en/zpr1cache.mp3 heap=32728\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=zpr1cache wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/cache/en/zpr1cache.mp3 heap=93816\nCMD_DONE\r\n"
+  },
+  "nonletter_flat": {
+    "word": "3pr1legacy",
+    "path": "/audio/en/3pr1legacy.mp3",
+    "start_command_ms": 45.8,
+    "start": "AUDIO start word=3pr1legacy format=mp3 rate=48000 channels=1 path=/audio/en/3pr1legacy.mp3\nAUDIO local=/audio/en/3pr1legacy.mp3\nAUDIO state=playing word=3pr1legacy wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/3pr1legacy.mp3 heap=32728\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=3pr1legacy wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/en/3pr1legacy.mp3 heap=93816\nCMD_DONE\r\n"
+  },
+  "alphabet_legacy_flat": {
+    "word": "qpr1legacy",
+    "path": "/audio/en/qpr1legacy.mp3",
+    "start_command_ms": 53.65,
+    "start": "AUDIO start word=qpr1legacy format=mp3 rate=48000 channels=1 path=/audio/en/qpr1legacy.mp3\nAUDIO local=/audio/en/qpr1legacy.mp3\nAUDIO state=playing word=qpr1legacy wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/qpr1legacy.mp3 heap=32728\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=qpr1legacy wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/en/qpr1legacy.mp3 heap=93816\nCMD_DONE\r\n"
+  },
+  "missing": "AUDIO state=idle word=zpr1missing wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path= heap=93816\nCMD_DONE\r\n",
+  "existing_cache": {
+    "word": "apple",
+    "path": "/audio/cache/en/apple.mp3",
+    "start_command_ms": 70.15,
+    "start": "AUDIO start word=apple format=mp3 rate=48000 channels=1 path=/audio/cache/en/apple.mp3\nAUDIO local=/audio/cache/en/apple.mp3\nAUDIO state=playing word=apple wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/cache/en/apple.mp3 heap=32728\nCMD_DONE\r\n",
+    "done": "AUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=93816\nCMD_DONE\r\n"
+  },
+  "all_indexes": "CardputerDict 0.7.5 board=14 heap=57020 sd=1 words=198650 source=CC-CEDICT 汉英 direction=zh-en\ndisplay=240x135 rotation=0\nboot_ready_ms=2215\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=10680 max_interval_us=1301\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=2 start=0 selected=0 count=0\nlexicons en=770611 zh=198650 ime=85610\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=908 saved=0\ncache path=/dictionaries/cedict.ifo mode=cache load_ms=480 saved=0\ncache path=/dictionaries/pinyin.ifo mode=cache load_ms=374 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=pinyin\nnote=\nAUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=57020\nCMD_DONE\r\n",
+  "low_memory_repeated": [
+    {
+      "word": "zpr1mp3",
+      "path": "/audio/en/z/zpr1mp3.mp3",
+      "start_command_ms": 90.98,
+      "start": "AUDIO start word=zpr1mp3 format=mp3 rate=48000 channels=1 path=/audio/en/z/zpr1mp3.mp3\nAUDIO local=/audio/en/z/zpr1mp3.mp3\nAUDIO state=playing word=zpr1mp3 wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/z/zpr1mp3.mp3 heap=88332\nCMD_DONE\r\n",
+      "done": "INDEX /dictionaries/cedict.ifo mode=cache ms=480 bytes=12480 saved=0\nLoaded CC-CEDICT 汉英: 198650 headwords, 12416 sparse index bytes\nAUDIO state=idle word=zpr1mp3 wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/en/z/zpr1mp3.mp3 heap=128200\nCMD_DONE\r\n"
+    },
+    {
+      "word": "zpr1wav",
+      "path": "/audio/en/z/zpr1wav.wav",
+      "start_command_ms": 67.18,
+      "start": "AUDIO start word=zpr1wav format=wav rate=48000 channels=1 path=/audio/en/z/zpr1wav.wav\nAUDIO local=/audio/en/z/zpr1wav.wav\nAUDIO state=playing word=zpr1wav wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/en/z/zpr1wav.wav heap=101688\nCMD_DONE\r\n",
+      "done": "AUDIO state=idle word=zpr1wav wifi_configured=1 wifi_connected=0 volume=255 frames=60096 peak=25265 path=/audio/en/z/zpr1wav.wav heap=114080\nCMD_DONE\r\n"
+    },
+    {
+      "word": "zpr1cache",
+      "path": "/audio/cache/en/zpr1cache.mp3",
+      "start_command_ms": 100.31,
+      "start": "AUDIO start word=zpr1cache format=mp3 rate=48000 channels=1 path=/audio/cache/en/zpr1cache.mp3\nAUDIO local=/audio/cache/en/zpr1cache.mp3\nAUDIO state=playing word=zpr1cache wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/cache/en/zpr1cache.mp3 heap=52976\nCMD_DONE\r\n",
+      "done": "AUDIO state=idle word=zpr1cache wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/cache/en/zpr1cache.mp3 heap=114080\nCMD_DONE\r\n"
+    }
+  ],
+  "cancel": "CMD_DONE\r\n",
+  "final": "CardputerDict 0.7.5 board=14 heap=55884 sd=1 words=770611 source=ECDICT 英汉词典 direction=en-zh\ndisplay=240x135 rotation=0\nboot_ready_ms=2215\nkeyboard scanner=task scan_tick_ms=1 debounce_ms=2 queued=0 dropped=0 scans=25266 max_interval_us=1301\nkeyboard driver=gpio-matrix fifo_events=0 fifo_overflows=0 i2c_errors=0\nnavigation repeat_delay_ms=450 repeat_interval_ms=125 emitted=0\nDEVICE model=Cardputer board_id=14 keyboard=gpio-matrix audio=NS4168 flash_bytes=8388608 sd_sck=40 sd_miso=39 sd_mosi=14 sd_cs=12 tca8418=0 es8311=0\nsd frequency=10000000 dirs_ready=1 card_type=3 size_mb=7540\nspacing half=1 full=2\r\ndefinition font_height=14 line_gap=4 line_step=18 rows=4\nresults line_step=17 rows=4 start=0 selected=0 count=5\nlexicons en=770611 zh=198650 ime=85610\ncache path=/dictionaries/ecdict.ifo mode=cache load_ms=912 saved=0\ncache path=/dictionaries/cedict.ifo mode=cache load_ms=480 saved=0\ncache path=/dictionaries/pinyin.ifo mode=cache load_ms=375 saved=0\nWIKI mode=0 loaded=0 sample=0 entries=0 text_bytes=0 input=latin\nnote=\nAUDIO state=idle word=zpr1wav wifi_configured=1 wifi_connected=0 volume=255 frames=512 peak=0 path=/audio/en/z/zpr1wav.wav heap=55884\nCMD_DONE\r\n",
+  "passed": true
+}

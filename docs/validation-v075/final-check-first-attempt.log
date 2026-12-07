@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/huxunxun/Documents/ChatGPT/Cardpute/work/pr1-merge-validation/final_check.py", line 14, in <module>
+    result['restart']=text;result['audio']=check_playback(p,'apple')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/huxunxun/WorkSpace/CardputerDict/tools/check_pronunciation.py", line 28, in check_playback
+    first = command(port, ("speaklocal " if offline else "speak ") + word)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/huxunxun/WorkSpace/CardputerDict/tools/device_check.py", line 42, in command
+    raise TimeoutError("Command did not complete: " + text + " " + repr(result[-200:]))
+TimeoutError: Command did not complete: speaklocal apple bytearray(b'ecdict.ifo mode=cache ms=895 bytes=48228 saved=0\nLoaded ECDICT \xe8\x8b\xb1\xe6\xb1\x89\xe8\xaf\x8d\xe5\x85\xb8: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=2174\nCardputerDict ready. Commands: status, lookup apple, reload\r\n')

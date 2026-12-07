@@ -1,0 +1,9 @@
+{
+  "cleanup": "ache ms=1538 bytes=48228 saved=0\nLoaded ECDICT 英汉词典: 770611 headwords, 48164 sparse index bytes\nBOOT_READY ms=3169\nCardputerDict ready. Commands: status, lookup apple, reload\r\nPR1_CLEANUP_DONE\r\nCMD_DONE\r\n",
+  "after": "PR1_DIR initial=a directory=0\nPR1_DIR initial=b directory=0\nPR1_DIR initial=c directory=0\nPR1_DIR initial=d directory=0\nPR1_DIR initial=e directory=0\nPR1_DIR initial=f directory=0\nPR1_DIR initial=g directory=0\nPR1_DIR initial=h directory=0\nPR1_DIR initial=i directory=0\nPR1_DIR initial=j directory=0\nPR1_DIR initial=k directory=0\nPR1_DIR initial=l directory=0\nPR1_DIR initial=m directory=0\nPR1_DIR initial=n directory=0\nPR1_DIR initial=o directory=0\nPR1_DIR initial=p directory=0\nPR1_DIR initial=q directory=0\nPR1_DIR initial=r directory=0\nPR1_DIR initial=s directory=0\nPR1_DIR initial=t directory=0\nPR1_DIR initial=u directory=0\nPR1_DIR initial=v directory=0\nPR1_DIR initial=w directory=0\nPR1_DIR initial=x directory=0\nPR1_DIR initial=y directory=0\nPR1_DIR initial=z directory=0\nPR1_FILE path=/audio/en/z/zpr1mp3.mp3 exists=0\nPR1_FILE path=/audio/en/z/zpr1wav.wav exists=0\nPR1_FILE path=/audio/en/z/zpr1bad.mp3 exists=0\nPR1_FILE path=/audio/en/z/zpr1bad.wav exists=0\nPR1_FILE path=/audio/cache/en/zpr1cache.mp3 exists=0\nPR1_FILE path=/audio/en/zpr1cache.mp3 exists=0\nPR1_FILE path=/audio/en/3pr1legacy.mp3 exists=0\nPR1_FILE path=/audio/en/qpr1legacy.mp3 exists=0\nCMD_DONE\r\n",
+  "existing_audio": {
+    "start": "AUDIO start word=apple format=mp3 rate=48000 channels=1 path=/audio/cache/en/apple.mp3\nAUDIO local=/audio/cache/en/apple.mp3\nAUDIO state=playing word=apple wifi_configured=1 wifi_connected=0 volume=255 frames=0 peak=0 path=/audio/cache/en/apple.mp3 heap=32732\nCMD_DONE",
+    "done": "AUDIO state=idle word=apple wifi_configured=1 wifi_connected=0 volume=255 frames=56208 peak=24918 path=/audio/cache/en/apple.mp3 heap=93816\nCMD_DONE"
+  },
+  "passed": true
+}

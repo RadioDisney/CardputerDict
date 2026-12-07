@@ -1,16 +1,16 @@
-# CardputerDict 0.7.4
+# CardputerDict 0.7.5
 
 M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅读器。启动自动识别设备，支持中文拼音、英汉/汉英查词、IPA音标、简繁字形回退和英语单词朗读。查词与百科阅读无需联网或PSRAM。
 
 ![实际查词顺序演示](docs/release-v0.6.4/UI-workflow.gif)
 
-状态栏及界面按键提示采用青色按键名、灰色功能说明，方便快速识别快捷键。
+状态栏及界面按键提示采用青色按键名、灰色功能说明，方便快速识别快捷键。0.7.5整合按首字母分目录的本地发音音频与迁移工具，并保留切换词典时的查询目标。
 
 ## 释义选词查询（0.7.1）
 
 阅读释义或百科时，**Ctrl+F**显示闪烁竖线光标；方向键移动（支持长按连发），**Ctrl+方向键**扩展/缩小高亮范围，**Enter**查询，状态栏立即显示“查询中…”。优先当前词库，未命中时自动尝试英汉/汉英。支持跨行、跨页选择；Ctrl+F、反引号或退格取消选词。未找到时保留原页和选区。详见[选词操作说明](docs/TEXT_SELECTION.md)。
 
-0.7.4为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
+0.7.5为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
 
 ## 下载
 
@@ -94,7 +94,11 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 当前SD仅保留英汉、汉英和百科，拼音是输入辅助，不参与独立切换。以后添加其他StarDict可自动加入Tab列表；Fn+E、Fn+D不再切换词库。左上始终显示 `CARDPUTER DICT`。
 
-英文朗读优先播放 `audio/en/<word>.mp3|wav`，其次读缓存；缺少音频且配置WiFi时通过验证HTTPS向 `dict.youdao.com` 发送所选英文词并获取发音，完成后关闭WiFi。第三方接口可用性可能变化。本仓库与Release不附第三方录音包；百科不提供中文整篇朗读。
+英文朗读优先播放 `audio/en/a/apple.mp3` 等首字母目录中的 MP3/WAV。对应字母目录不存在时读取旧平铺路径；目录存在但缺少音频时直接查缓存。非字母开头的词条仍用平铺路径。
+
+缺少音频且配置WiFi时通过验证HTTPS向 `dict.youdao.com` 发送所选英文词并获取发音，完成后关闭WiFi。第三方接口可用性可能变化。本仓库与Release不附第三方录音包；百科不提供中文整篇朗读。
+
+音频整理和迁移见 [英语朗读说明](docs/PRONUNCIATION.md#音频导入)。迁移旧音频需新建 `en` 目录，不能只删除旧目录中的文件。
 
 ## 数据范围与限制
 
@@ -107,7 +111,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 ```sh
 python3 -m platformio run -e cardputer
-python3 tools/package_firmware.py --version 0.7.4 --output build/release-v0.7.4
+python3 tools/package_firmware.py --version 0.7.5 --output build/release-v0.7.5
 python3 -m platformio run -e cardputer -t upload --upload-port /dev/cu.usbmodemXXXX
 sh tools/test.sh
 ```

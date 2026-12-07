@@ -10,7 +10,8 @@ Backspace / `：返回查询。Fn+Backspace：清空。Fn+H：帮助。Fn+R：�
 
 此完整卡含2026-11-01中文维基快照：1,563,854篇正文，4,863,298个标题/别名。
 wikipedia/ 是完整百科（约5.15GB）；dictionaries/、licenses/ 是原词库及许可。
-个人发音可放入audio/en/，或在设备设置WiFi后按需缓存英文发音。
+个人发音放入audio/en/a/apple.mp3等字母目录；无对应目录时兼容旧平铺路径，也可联网缓存发音。
+迁移旧音频需新建en目录，详见audio/README.txt。
 
 旧的Fn+E、Fn+D不再用于词库切换。
 第一次启动可能需要建立原英汉词库缓存，维基本身使用电脑预生成索引。
