@@ -450,14 +450,23 @@ void enterWiki() {
 }
 
 void nextDictionary(int step) {
+    // A reader may have opened a suggestion from a shorter prefix. Carry the
+    // actual entry being read; in the search list, keep the entered query.
+    const std::string retainedQuery=page==Page::Definition?headword:query;
     const auto order=dictionaries::sources(dictionaryPaths,sdMounted && SD.exists("/wikipedia/wiki.wki"));
     const auto target=dictionaries::advance(order,sourceId(),step);
-    if(target==dictionaries::kWiki) {enterWiki();return;}
-    pronunciation::stop();wikiMode=false;wikiStorage.close();wikiMessage.clear();dictionaryMode=target;
-    if(target==dictionaries::kEnglish || target==dictionaries::kChinese) {switchDirection(target==dictionaries::kChinese);return;}
-    pinyin=false;
-    if(!loadDictionary(target)) {usingSd=false;activeLexicon=nullptr;sourceName="内置演示";}
-    clearQuery();
+    if(target==dictionaries::kWiki) enterWiki();
+    else {
+        pronunciation::stop();wikiMode=false;wikiStorage.close();wikiMessage.clear();dictionaryMode=target;
+        if(target==dictionaries::kEnglish || target==dictionaries::kChinese) switchDirection(target==dictionaries::kChinese);
+        else {
+            pinyin=false;
+            if(!loadDictionary(target)) {usingSd=false;activeLexicon=nullptr;sourceName="内置演示";}
+            clearQuery();
+        }
+    }
+    query=retainedQuery;
+    refreshMatches();
 }
 
 void toggleInput() {
@@ -1243,7 +1252,7 @@ void serialCommand() {
             else if (command == "sd dictionaries") listSdDictionaries();
             else if (command.rfind("sd remove-dictionary ",0)==0) removeSdDictionary(command.substr(21));
             else if (command == "status") {
-                Serial.printf("CardputerDict 0.7.3 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
+                Serial.printf("CardputerDict 0.7.4 board=%d heap=%u sd=%d words=%lu source=%s direction=%s\n", int(M5.getBoard()), ESP.getFreeHeap(), sdMounted,
                               (unsigned long)(wikiMode ? (wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0) : usingSd ? dictionary().count() : kDemoCount), wikiMode ? "中文维基百科" : sourceName.c_str(), sourceDirection());
                 Serial.printf("display=%dx%d rotation=%u\n", screen().width(), screen().height(), unsigned(screen().getRotation()));
                 Serial.printf("boot_ready_ms=%lu\n", (unsigned long)bootReadyMs);

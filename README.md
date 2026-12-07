@@ -1,4 +1,4 @@
-# CardputerDict 0.7.3
+# CardputerDict 0.7.4
 
 M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅读器。启动自动识别设备，支持中文拼音、英汉/汉英查词、IPA音标、简繁字形回退和英语单词朗读。查词与百科阅读无需联网或PSRAM。
 
@@ -10,7 +10,7 @@ M5Stack **Cardputer / Cardputer-Adv** 通用离线词典与中文维基百科阅
 
 阅读释义或百科时，**Ctrl+F**显示闪烁竖线光标；方向键移动（支持长按连发），**Ctrl+方向键**扩展/缩小高亮范围，**Enter**查询，状态栏立即显示“查询中…”。优先当前词库，未命中时自动尝试英汉/汉英。支持跨行、跨页选择；Ctrl+F、反引号或退格取消选词。未找到时保留原页和选区。详见[选词操作说明](docs/TEXT_SELECTION.md)。
 
-0.7.3为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
+0.7.4为当前开发版本，已有0.6.4的SD词库/百科数据可复用；以下公开Release为此前发布的0.6.4。
 
 ## 下载
 
@@ -75,7 +75,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 | 按键 | 操作 |
 |---|---|
-| Tab / Shift+Tab | 根据SD已安装词库正向 / 反向循环；标准数据包为英汉 → 汉英 → 百科 |
+| Tab / Shift+Tab | 根据SD已安装词库正向 / 反向循环；保留当前查询词，阅读时保留实际词头；标准数据包为英汉 → 汉英 → 百科 |
 | Ctrl+Space | 拼音 / 直接输入，保持当前词库 |
 | Ctrl+F（阅读页） | 开启/关闭释义光标选词 |
 | Ctrl+方向键（选词中） | 扩展/缩小选择范围，支持长按连发 |
@@ -107,7 +107,7 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 
 ```sh
 python3 -m platformio run -e cardputer
-python3 tools/package_firmware.py --version 0.7.3 --output build/release-v0.7.3
+python3 tools/package_firmware.py --version 0.7.4 --output build/release-v0.7.4
 python3 -m platformio run -e cardputer -t upload --upload-port /dev/cu.usbmodemXXXX
 sh tools/test.sh
 ```

@@ -109,6 +109,7 @@ def main():
                 raise RuntimeError("Traditional lookup failed: " + traditional)
             command(port, "lookup apple")
             command(port, "press tab")
+            command(port, "press clear")
             typed = command(port, "type pingguo")
             if "composition=pingguo" not in typed or "direction=zh-en" not in typed:
                 raise RuntimeError("Typing full Pinyin failed: " + typed)
@@ -143,7 +144,7 @@ def main():
             started = time.monotonic()
             direction = command(port, "press tab")
             elapsed = time.monotonic() - started
-            if "direction=zh-en" not in direction or "Loaded " in direction or elapsed > 2:
+            if "direction=zh-en" not in direction or "query=apple composition= " not in direction or "Loaded " in direction or elapsed > 2:
                 raise RuntimeError("Cached direction switch failed: " + direction)
             final_status = command(port, "status")
             if "words=198650 " not in final_status or "ime=85610" not in final_status or "display=240x135 rotation=0" not in final_status:
