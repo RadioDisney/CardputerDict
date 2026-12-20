@@ -36,6 +36,8 @@ c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include 
 build/tests/backlight_test
 c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include tests/favorites_test.cpp -o build/tests/favorites_test
 build/tests/favorites_test
+c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I include tests/recent_history_test.cpp -o build/tests/recent_history_test
+build/tests/recent_history_test
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 if [ -f sdcard/dictionaries/ecdict.ifo ]; then
     build/tests/core_test sdcard/dictionaries/ecdict

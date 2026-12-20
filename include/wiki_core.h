@@ -47,13 +47,9 @@ public:
     }
     bool suggest(const std::string& query,std::vector<Entry>& out,size_t limit=5) {
         out.clear(); if (!loaded_ || query.empty()) return true;
-        uint32_t low=0,high=header_.count;
+        uint32_t low=0;
+        if(!queryOrdinal(query,low))return false;
         Entry item;
-        while (low<high) {
-            const uint32_t mid=low+(high-low)/2;
-            if (!entry(mid,item)) return false;
-            if (dict::compare(item.title,query)<0) low=mid+1; else high=mid;
-        }
         for (uint32_t i=low;i<header_.count && out.size()<limit;++i) {
             if (!entry(i,item)) {out.clear();return false;}
             if (!dict::startsWith(item.title,query)) break;
@@ -61,10 +57,32 @@ public:
         }
         return true;
     }
+    bool findExact(const std::string& query,Entry& out) {
+        if(!loaded_ || query.empty())return false;
+        uint32_t low=0;
+        if(!queryOrdinal(query,low))return false;
+        Entry item;
+        for(uint32_t i=low;i<header_.count;++i) {
+            if(!entry(i,item))return false;
+            if(dict::compare(item.title,query)>0)return false;
+            if(item.title==query) {out=std::move(item);return true;}
+        }
+        return false;
+    }
     size_t read(const Entry& e,uint32_t offset,uint8_t* buffer,size_t length) {
         return !loaded_ || offset>=e.length ? 0 : text_->readAt(e.offset+offset,buffer,std::min(length,size_t(e.length-offset)));
     }
 private:
+    bool queryOrdinal(const std::string& query,uint32_t& low) {
+        low=0;uint32_t high=header_.count;
+        Entry item;
+        while(low<high) {
+            const uint32_t mid=low+(high-low)/2;
+            if(!entry(mid,item))return false;
+            if(dict::compare(item.title,query)<0)low=mid+1;else high=mid;
+        }
+        return true;
+    }
     Header header_; dict::Reader *index_=nullptr,*titles_=nullptr; TextReader* text_=nullptr; bool loaded_=false;
 };
 struct LineSpan {uint32_t begin=0,end=0;};
