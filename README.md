@@ -84,7 +84,8 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 | Enter（选词中） | 查询所选文字 |
 | 字母 | 英文或中文全拼，如 `pingguo`、`nihao`；v代表ü |
 | 空格、1–9 | 选当前页拼音候选；Enter打开词条/文章 |
-| ↑ / ↓ | 直接选词、阅读上一页 / 下一页，无需Fn，支持长按 |
+| ↑ / ↓（列表 / 阅读页） | 选择词条 / 上下翻页，无需Fn，支持长按 |
+| ↓（搜索页，输入为空） | 打开最近查询列表；Enter打开所选词条，退格或反引号返回 |
 | ← / → | 阅读前后翻页；拼音编辑时翻候选，`[` / `]`仍可用 |
 | Fn+方向键 | 输入原标点 `; . , /`；加Shift输入 `: > < ?` |
 | Space / Enter | 阅读下一页；所有阅读翻页首尾循环 |
@@ -96,6 +97,8 @@ python3 tools/install_wikipedia.py ../Cardputer-SD/wikipedia --sd-root /Volumes/
 | Fn+R / Fn+Shift+R | 重载SD缓存 / 强制重建原词库索引 |
 
 当前SD仅保留英汉、汉英和百科，拼音是输入辅助，不参与独立切换。以后添加其他StarDict可自动加入Tab列表；Fn+E、Fn+D不再切换词库。左上始终显示 `CARDPUTER DICT`。
+
+最近查询最多32条，最新在上，重复查询置顶，重启清空；输入文字后返回搜索。
 
 英文朗读优先播放 `audio/en/a/apple.mp3` 等首字母目录中的 MP3/WAV。对应字母目录不存在时读取旧平铺路径；目录存在但缺少音频时直接查缓存。非字母开头的词条仍用平铺路径。
 

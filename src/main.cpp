@@ -4,6 +4,7 @@
 #include <Preferences.h>
 #include "backlight.h"
 #include "favorites_sd.h"
+#include "recent_history.h"
 #include "dict_core.h"
 #include "demo_data.h"
 #include "pinyin_data.h"
@@ -111,6 +112,9 @@ bool favoriteReaderActive=false;
 std::string favoriteReaderSource,favoriteReaderWord;
 std::string favoriteNotice;
 uint32_t favoriteNoticeUntil=0;
+recent::History recentHistory;
+recent::ListState recentList;
+std::vector<std::string> recentMatches;
 
 M5GFX& screen() { return M5Cardputer.Display; }
 void loadBrightness() {
@@ -157,8 +161,9 @@ const char* sourceDirection() {
     const auto id=sourceId();
     return wikiMode?"wiki":id==dictionaries::kEnglish?"en-zh":id==dictionaries::kChinese?"zh-en":pinyin?"zh-en":"en-zh";
 }
-size_t resultCount() {return wikiMode ? wikiMatches.size() : usingSd ? matches.size() : demoMatches.size();}
-std::string resultWord(size_t i) {return wikiMode ? wikiMatches[i].title : usingSd ? matches[i].word : std::string(kDemo[demoMatches[i]].word);}
+bool showingRecent() {return recentList.visible(query.empty() && composition.empty());}
+size_t resultCount() {return showingRecent() ? recentMatches.size() : wikiMode ? wikiMatches.size() : usingSd ? matches.size() : demoMatches.size();}
+std::string resultWord(size_t i) {return showingRecent() ? recentMatches[i] : wikiMode ? wikiMatches[i].title : usingSd ? matches[i].word : std::string(kDemo[demoMatches[i]].word);}
 void render();
 
 void suppressDirectionRepeats() {
@@ -201,7 +206,7 @@ void printHintAt(const std::string& text, int x, int y, int width=230) {
     static const char* const keys[] = {
         "Ctrl+方向键", "Ctrl+方向", "Ctrl+Space", "Shift+Tab", "Fn+退格",
         "Ctrl+F", "Ctrl+D", "Fn+B", "Fn+[", "Fn+]", "Fn+P", "Fn+W", "Fn+R", "Fn+H", "Fn+=", "Fn+-",
-        "Enter", "Backspace", "Tab", "方向键", "空格/数字", "空格", "数字", "左右", "上下", "Fn", "`"
+        "Enter", "Backspace", "Tab", "方向键", "下键", "空格/数字", "空格", "数字", "左右", "上下", "Fn", "`"
     };
     const auto visible=fitEnd(text,width);
     canvas.setCursor(x,y);
@@ -276,9 +281,13 @@ void updateCandidates() {
 }
 
 void refreshMatches() {
+    recentList.hide();
     selected = 0;
-    matches.clear(); demoMatches.clear(); wikiMatches.clear();
-    if (query.empty()) { searchPending = false; dirty = true; return; }
+    matches.clear(); demoMatches.clear(); wikiMatches.clear();recentMatches.clear();
+    if (query.empty()) {
+        recentMatches=recentHistory.words(favoriteSource());
+        searchPending = false; dirty = true; return;
+    }
     if (wikiMode) {
         if (wikiStorage.archive.loaded() && !wikiStorage.archive.suggest(query, wikiMatches, kRows)) wikiMessage="百科索引读取失败，Fn+R重载";
     } else if (usingSd) matches = dictionary().suggest(query, kRows);
@@ -574,10 +583,46 @@ void wrapDefinition() {
     definitionPage = 0;
 }
 
+void recordRecent(const std::string& word) {
+    if(!recentHistory.record(favoriteSource(),word))
+        Serial.printf("RECENT_NOTE entry too long or invalid source=%s\n",favoriteSource().c_str());
+}
+
 void openSelected() {
     favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();
     cancelTextSelection();suppressDirectionRepeats();
     if (searchPending) refreshMatches();
+    const bool fromRecent=showingRecent();
+    const auto restoreSearchMatches=[fromRecent] {
+        if(!fromRecent)return;
+        refreshMatches();
+        for(size_t i=0;i<resultCount();++i)if(resultWord(i)==query) {selected=int(i);break;}
+    };
+    if(fromRecent) {
+        if(selected<0 || size_t(selected)>=recentMatches.size())return;
+        const auto word=recentMatches[size_t(selected)];
+        bool found=false;
+        if(wikiMode) {
+            wiki::Entry entry;
+            found=wikiStorage.archive.findExact(word,entry);
+            if(found)wikiMatches={std::move(entry)};
+        } else if(usingSd) {
+            dict::Entry entry;
+            found=dictionary().findExact(word,entry);
+            if(found)matches={std::move(entry)};
+        } else {
+            for(size_t i=0;i<kDemoCount;++i)if(word==kDemo[i].word) {
+                demoMatches={i};found=true;break;
+            }
+        }
+        if(!found) {
+            favoriteNotice="原词条不存在或读取失败，Fn+R重载";
+            favoriteNoticeUntil=millis()+2500;
+            Serial.printf("RECENT_NOTE entry not found or unreadable word=%s\n",word.c_str());
+            dirty=true;return;
+        }
+        query=word;recentList.hide();selected=0;
+    }
     if (wikiMode) {
         if (selected<0 || selected>=int(wikiMatches.size())) return;
         canvas.setFont(&kBodyFont);
@@ -606,6 +651,8 @@ void openSelected() {
         if (!opened) {wikiMessage="百科正文读取失败，Fn+R重载";dirty=true;return;}
         headword=articleTitle;definition.clear();lines.clear();wikiMessage.clear();
         page=Page::Definition;dirty=true;
+        recordRecent(wikiMatches[size_t(selected)].title);
+        restoreSearchMatches();
         Serial.printf("WIKI_LOOKUP: %s bytes=%lu\n",headword.c_str(),(unsigned long)wikiPager.length());return;
     }
     if (usingSd) {
@@ -615,14 +662,17 @@ void openSelected() {
         bool truncated = false, ok = false;
         definition = dictionary().definition(entry, truncated, ok);
         if (!ok) definition = "读取失败。请检查 SD 卡，并按 Fn+R 重新加载。";
+        else recordRecent(headword);
         if (truncated) definition += "\n[释义过长，已截断]";
     } else {
         if (demoMatches.empty() || selected >= int(demoMatches.size())) return;
         const auto& entry = kDemo[demoMatches[selected]];
         headword = entry.word; definition = entry.text;
+        recordRecent(headword);
     }
     wrapDefinition();
     page = Page::Definition; dirty = true;
+    restoreSearchMatches();
     Serial.printf("LOOKUP: %s\n", headword.c_str());
 }
 
@@ -736,7 +786,7 @@ void restoreAfterAudioNetwork() {
     if (!audioRestorePath.empty()) loadDictionary(audioRestorePath);
     audioRestorePath.clear();
     refreshMatches();
-    const int count = usingSd ? int(matches.size()) : int(demoMatches.size());
+    const int count = int(resultCount());
     selected = std::max(0, std::min(oldSelected, std::max(0, count - 1)));
     dirty = true;
 }
@@ -757,8 +807,7 @@ void pronounceSelected() {
     if (page == Page::Definition) value = headword;
     else {
         if (searchPending) refreshMatches();
-        if (usingSd && selected < int(matches.size())) value = matches[selected].word;
-        else if (!usingSd && selected < int(demoMatches.size())) value = kDemo[demoMatches[selected]].word;
+        if (selected>=0 && size_t(selected)<resultCount()) value = resultWord(size_t(selected));
     }
     pronunciation::request(value, sdMounted);
     dirty = true;
@@ -994,6 +1043,13 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
     if (state.fn) {
         if (keyboard::isDirectionKey(base)) {
             if (state.ctrl || state.alt || state.opt) return;
+            if(page==Page::Search && query.empty() && composition.empty() && !showingRecent()) {
+                if(searchPending)refreshMatches();
+                if(recentList.reveal(base=='.',true,recentMatches.size())) {
+                    selected=0;suppressDirectionRepeats();dirty=true;
+                }
+                return;
+            }
             const int amount=(base==';' || base==',')?-1:1;
             if (page==Page::Search && !composition.empty() && (base==',' || base=='/')) {
                 composer.turnPage(amount);dirty=true;
@@ -1022,6 +1078,9 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
     }
     if (x == 13 && y == 0) {
         if(page==Page::Definition && favoriteReaderActive) {returnToFavorites();return;}
+        if(page==Page::Search && showingRecent()) {
+            backspaceRepeat.update(millis(),true,false);clearQuery();return;
+        }
         if (page != Page::Search) page = Page::Search;
         else if (!composition.empty()) { composition.pop_back(); updateCandidates(); }
         else { dict::popUtf8(query); scheduleSearch(); }
@@ -1038,6 +1097,7 @@ void handleKey(int x, int y, const Keyboard_Class::KeysState& physicalState) {
     if (page == Page::Help) return;
     if (page == Page::Definition && base == ' ') { move(1); return; }
     if (page != Page::Search) { favoriteReaderActive=false;favoriteReaderSource.clear();favoriteReaderWord.clear();page = Page::Search; query.clear(); }
+    recentList.hide();
     const char c = state.shift ? key.value_second : base;
     if (pinyin && !composition.empty()) {
         if (c >= '1' && c <= '9') { chooseCandidate(c - '1'); return; }
@@ -1174,7 +1234,8 @@ void render() {
         printHintAt(footer, 5, 121);
     } else {
         canvas.setFont(&kCjk16);
-        printAt(query.empty() ? (pinyin ? "输入拼音…" : "输入单词…") : fitTail(query, 214), 5, 21, query.empty() ? MUTED : FG);
+        printAt(showingRecent() ? "最近查询" : query.empty() ? (pinyin ? "输入拼音…" : "输入单词…") : fitTail(query, 214),
+            5,21,showingRecent()?ACCENT:query.empty()?MUTED:FG);
         canvas.drawFastHLine(4, 40, 232, SELECT);
         canvas.setFont(&kBodyFont);
         const size_t count = resultCount();
@@ -1186,10 +1247,11 @@ void render() {
             if (int(index) == selected) canvas.fillRoundRect(3, y - 1, 234, 15, 2, SELECT);
             printAt(fitEnd(word, 222), 7, y);
         }
-        if (query.empty()) {
+        if (query.empty() && !showingRecent()) {
             printHintAt(pinyin ? "全拼输入，空格或数字选词" : "输入英文后按Enter查询", 5, 45);
             if (wikiMode && !wikiStorage.archive.loaded()) {canvas.fillRect(0,42,240,44,BG);printAt("未安装中文维基数据",5,45,MUTED);printAt("复制 wikipedia/ 到SD根目录",5,63,MUTED);}
             printHintAt(pinyin ? (wikiMode?"Enter阅读 Ctrl+Space输入":"Enter查词 Ctrl+Space输入") : "Ctrl+Space 切换拼音输入",5,63);
+            if(composition.empty() && !recentMatches.empty())printHintAt("下键 查看最近查询",5,81);
         } else if (count == 0) printAt("未找到；可换词库或缩短输入", 5, 45, MUTED);
         if (!composition.empty()) {
             canvas.fillRect(0, 88, 240, 33, PANEL);
@@ -1216,7 +1278,7 @@ void render() {
         canvas.setFont(&kCjk12);
         const std::string footer = wikiMode ? (std::string(wikiStorage.sample()?"测试 ":"")+std::to_string(wikiStorage.archive.loaded()?wikiStorage.archive.header().count:0)+"条 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹") :
             usingSd ? "SD " + std::to_string(dictionary().count()) + "词 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹" : "演示 " + std::to_string(kDemoCount) + "词 "+(pinyin?"拼音":"ABC")+" Fn+B收藏夹";
-        printHintAt(footer, 4, 121,232);
+        printHintAt(showingRecent() ? "上下选择 Enter打开  ` 返回" : footer, 4, 121,232);
     }
     if (!selectionLookupQueued && wikiMode && !wikiMessage.empty() && page!=Page::Help && page!=Page::Wifi && page!=Page::Favorites) {
         canvas.fillRect(0,118,240,17,PANEL);canvas.setFont(&kCjk12);printHintAt(wikiMessage,4,120,232);
@@ -1468,7 +1530,7 @@ void serialCommand() {
                     unsigned(sdMounted ? SD.cardType() : CARD_NONE), (unsigned long long)(sdMounted ? SD.cardSize() / (1024 * 1024) : 0));
                 Serial.println("spacing half=1 full=2");
                 Serial.printf("definition font_height=%d line_gap=%d line_step=%d rows=%d\n", bodyFontHeight(), kDefinitionLineGap, definitionLineStep(), definitionRows());
-                Serial.printf("results line_step=%d rows=%d start=%d selected=%d count=%u\n", kWordListLineStep, wordListRows(), wordListStart(), selected, unsigned(usingSd ? matches.size() : demoMatches.size()));
+                Serial.printf("results line_step=%d rows=%d start=%d selected=%d count=%u\n", kWordListLineStep, wordListRows(), wordListStart(), selected, unsigned(resultCount()));
                 Serial.printf("lexicons en=%lu zh=%lu ime=%lu\n", (unsigned long)(englishLexicon.loaded ? englishLexicon.dictionary.count() : 0),
                               (unsigned long)(chineseLexicon.loaded ? chineseLexicon.dictionary.count() : 0),
                               (unsigned long)(pinyinLexicon.loaded ? pinyinLexicon.dictionary.count() : 0));

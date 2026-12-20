@@ -323,16 +323,9 @@ public:
     std::vector<Entry> suggest(const std::string& query, size_t limit = 5) {
         std::vector<Entry> result;
         if (!ready_ || !limit) return result;
-        // Start at the anchor immediately BEFORE the first >= query, preserving
-        // case-insensitive duplicates that can straddle an anchor boundary.
-        size_t lo = 0, hi = anchorCount_;
+        uint32_t pos=0;
+        if(!queryPosition(query,pos))return result;
         Entry item;
-        while (lo < hi) {
-            size_t mid = lo + (hi - lo) / 2;
-            if (!record(anchors_[mid], item)) return {};
-            if (compare(item.word, query) < 0) lo = mid + 1; else hi = mid;
-        }
-        uint32_t pos = anchors_[lo ? lo - 1 : 0];
         while (pos < index_->size()) {
             if (!record(pos, item)) break;
             pos = item.next;
@@ -341,6 +334,21 @@ public:
             if (result.size() == limit) break;
         }
         return result;
+    }
+
+    bool findExact(const std::string& query,Entry& out) {
+        if(!ready_ || query.empty())return false;
+        uint32_t pos=0;
+        if(!queryPosition(query,pos))return false;
+        Entry item;
+        while(pos<index_->size()) {
+            if(!record(pos,item))return false;
+            pos=item.next;
+            const int order=compare(item.word,query);
+            if(order>0)return false;
+            if(item.word==query) {out=std::move(item);return true;}
+        }
+        return false;
     }
 
     std::string definition(const Entry& entry, bool& truncated, bool& ok) {
@@ -361,6 +369,18 @@ public:
     }
 
 private:
+    bool queryPosition(const std::string& query,uint32_t& pos) {
+        // Start before the first >= anchor so case variants spanning anchors
+        // are all available, including variants beyond the suggestion limit.
+        size_t lo=0,hi=anchorCount_;
+        Entry item;
+        while(lo<hi) {
+            const size_t mid=lo+(hi-lo)/2;
+            if(!record(anchors_[mid],item))return false;
+            if(compare(item.word,query)<0)lo=mid+1;else hi=mid;
+        }
+        pos=anchors_[lo?lo-1:0];return true;
+    }
     bool record(uint32_t pos, Entry& entry) {
         entry = {};
         uint8_t c = 0;

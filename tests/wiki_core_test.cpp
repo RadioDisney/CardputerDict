@@ -31,7 +31,13 @@ int main() {
     for(int i=0;i<600;++i)text.data+="第一段苹果百科ABCDEFGHIJK\n\n";
     text.data+="正文最后一行";
     assert(text.data.size()>dict::kMaxDefinitionBytes);
-    std::vector<std::string> names={"Apple","测试","测验","蘋果","苹果"};
+    std::vector<std::string> names={"Apple","apple","banana","测试","测验","蘋果","苹果"};
+    for(unsigned mask=1;mask<128;++mask) {
+        std::string variant="caseword";
+        for(size_t i=0;i<variant.size();++i)if(mask & (1u<<i))variant[i]-='a'-'A';
+        names.push_back(variant);
+    }
+    names.emplace_back("caseword");
     std::sort(names.begin(),names.end(),[](const auto& a,const auto& b){return dict::indexCompare(a,b)<0;});
     for(const auto& name:names) {
         const uint32_t ordinal=index.data.size(),at=titles.data.size();index.data.resize(ordinal+20);
@@ -43,7 +49,17 @@ int main() {
     for(size_t i=0;i<h.size();++i) {auto bad=h;bad[i]^=1;assert(!wiki::parseHeader(bad.data(),bad.size(),parsed));}
     wiki::Archive archive;assert(archive.open(h.data(),h.size(),index,titles,text));
     std::vector<wiki::Entry> hits;
-    assert(archive.suggest("aP",hits) && hits.size()==1 && hits[0].title=="Apple");
+    assert(archive.suggest("aP",hits) && hits.size()==2 && hits[0].title=="Apple");
+    wiki::Entry exact;
+    assert(archive.findExact("apple",exact) && exact.title=="apple");
+    assert(archive.findExact("caseword",exact) && exact.title=="caseword");
+    const auto retained=exact;
+    for(int attempt=0;attempt<2;++attempt) {
+        assert(!archive.findExact("apricot",exact));
+        assert(exact.title==retained.title && exact.offset==retained.offset);
+        assert(!archive.findExact("APPLE",exact));
+    }
+    assert(!archive.findExact("",exact));
     assert(archive.suggest("测",hits) && hits.size()==2 && hits[0].title=="测试" && hits[1].title=="测验");
     assert(archive.suggest("不在词库",hits) && hits.empty());
     assert(archive.suggest("苹果",hits) && hits.size()==1);auto article=hits[0];

@@ -81,6 +81,12 @@ int main(int argc, char** argv) {
     // A duplicate group spanning multiple sparse anchors must return its FIRST item.
     for (int i = 0; i < 140; ++i) words.emplace_back("word02000");
     words.emplace_back("Apple"); words.emplace_back("apple"); words.emplace_back("苹果");
+    for(unsigned mask=1;mask<128;++mask) {
+        std::string variant="caseword";
+        for(size_t i=0;i<variant.size();++i)if(mask & (1u<<i))variant[i]-='a'-'A';
+        words.push_back(variant);
+    }
+    words.emplace_back("caseword");
     std::sort(words.begin(), words.end(), [](const auto& a, const auto& b) { return dict::indexCompare(a, b) < 0; });
     MemoryReader index, body;
     std::vector<uint32_t> offsets;
@@ -108,6 +114,19 @@ int main(int argc, char** argv) {
         assert(ok && !truncated);
     }
     assert(dictionary.suggest("a")[0].word == "Apple");
+    dict::Entry exact;
+    assert(dictionary.findExact("apple",exact) && exact.word=="apple");
+    bool exactTruncated=false,exactOk=false;
+    assert(dictionary.definition(exact,exactTruncated,exactOk)=="meaning: apple" && exactOk);
+    assert(dictionary.findExact("Apple",exact) && exact.word=="Apple");
+    assert(dictionary.findExact("caseword",exact) && exact.word=="caseword");
+    const auto retained=exact;
+    for(int attempt=0;attempt<2;++attempt) {
+        assert(!dictionary.findExact("apricot",exact));
+        assert(exact.word==retained.word && exact.offset==retained.offset);
+        assert(!dictionary.findExact("APPLE",exact));
+    }
+    assert(!dictionary.findExact("",exact));
     assert(dictionary.suggest("龘").empty());
     assert(dictionary.suggest("", 0).empty());
     auto saved = index.bytes;
